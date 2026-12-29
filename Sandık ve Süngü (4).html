@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sandık &amp; Süngü</title>
+<meta name="claude:search" content="Sandık &amp; Süngü, 1946–1977 Türk siyasi tarihinden esinlenen, 2–4 partili, aynı cihazda sırayla veya bilgisayara karşı oynanan özgün bir strateji oyunu. Mitinglerle bölgeleri, kulisle kurumları kazanır, seçimlerde sandalye toplar ve gerilimi darbeye vardırmamaya çalışırsın. Kayıtlı, çevrimdışı tarayıcı kutu oyunu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{--paper:#f1e8d3;--paper2:#fbf6e9;--ink:#231d17;--mute:#6f6354;--line:#c9b995;--p0:#0d6b66;--p0s:#d5eae6;--p1:#a85400;--p1s:#f7e2c6;--p2:#8e2247;--p2s:#f3d8e0;--p3:#5b3f99;--p3s:#e3dbf2;--other:#a99c84;--red:#9d2a22;--gold:#c8961e;--edge:var(--ink);--shadow:var(--ink);--ballot:#f7e2c6;--p0t:#0d6b66;--p1t:#a85400;--p2t:#8e2247;--p3t:#5b3f99;color-scheme:light}
+:root.koyu{--paper:#181410;--paper2:#262019;--ink:#efe6d2;--mute:#ab9d86;--line:#4a3f30;--other:#6b6150;--red:#c94237;--gold:#d9a52e;--edge:#75664f;--shadow:#000;--ballot:#5b4a2b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:620px;margin:0 auto;padding:10px 10px 24px;min-height:calc(100vh / var(--z,1));zoom:var(--z,1)}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+h2{font-size:21px;margin:6px 0 10px}h3{font-size:16px;margin:14px 0 6px}
+p{margin:0 0 9px}ul,ol{margin:0 0 10px 20px}li{margin:3px 0}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--paper2);border:2px solid var(--edge);border-radius:8px;padding:9px 12px;box-shadow:2px 2px 0 var(--shadow);font-weight:600}
+button:active{transform:translate(2px,2px);box-shadow:none}
+button:disabled,button.off{opacity:.42;box-shadow:none;cursor:default}
+button.primary{background:var(--ink);color:var(--paper2)}
+button.sel{background:var(--gold);color:#231d17}button.sel .mute{color:#453a28}
+button.small{padding:5px 9px;font-size:13px}
+button.block{display:block;width:100%;margin:9px 0;font-size:17px;padding:13px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea{font:inherit;width:100%;padding:10px;border:2px solid var(--edge);border-radius:8px;background:var(--paper2);color:var(--ink)}
+textarea{font:12px/1.3 ui-monospace,monospace;min-height:90px;word-break:break-all}
+label{display:block;font-weight:600;margin:10px 0 4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.grow{flex:1}
+.mute{color:var(--mute);font-size:13px}
+.box{background:var(--paper2);border:2px solid var(--edge);border-radius:10px;padding:12px;margin:10px 0}
+.center{text-align:center}
+.t0{color:var(--p0t)}.t1{color:var(--p1t)}.t2{color:var(--p2t)}.t3:not(.track){color:var(--p3t)}
+
+/* ana menü */
+.hero{text-align:center;padding:26px 4px 12px}
+.hero h1{font-size:clamp(34px,11vw,56px);line-height:.98;letter-spacing:1px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--red);display:block;font-size:.55em;margin:2px 0}
+.hero .rule{height:6px;border-top:2px solid var(--edge);border-bottom:2px solid var(--edge);margin:14px auto;width:70%}
+.hero svg{width:132px;height:auto;display:block;margin:6px auto 0}
+
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.top .title{flex:1;text-align:center;line-height:1.2}
+.top .title b{font-family:Georgia,serif;font-size:16px;display:block}
+
+/* skor şeridi */
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{border:2px solid var(--edge);border-radius:10px;padding:6px 9px;background:var(--paper2);position:relative;min-width:0}
+.score.p0{background:var(--p0s)}.score.p1{background:var(--p1s)}.score.p2{background:var(--p2s)}.score.p3{background:var(--p3s)}
+.score .sc{justify-content:space-between;gap:4px}
+.scores.n3{grid-template-columns:1fr 1fr 1fr;gap:6px}
+.scores.n3 .score{padding:5px 6px;font-size:13.5px}
+.scores.n3 .sc{flex-direction:column;align-items:flex-start;gap:1px}
+.scores.n3 .badge{font-size:10px;padding:0 4px}
+.score.now{box-shadow:0 0 0 3px var(--gold)}
+.score .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score .pp{font:700 24px Georgia,serif;line-height:1.1}
+.badge{display:inline-block;font-size:11px;font-weight:700;border:1.5px solid var(--edge);border-radius:20px;padding:0 6px;background:var(--paper2);white-space:nowrap}
+.badge.gov{background:var(--ink);color:var(--paper2)}
+
+.meter{margin:8px 0 0}
+.meter .lab{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:2px;gap:6px}
+.bar{display:flex;height:15px;border:2px solid var(--edge);border-radius:5px;overflow:hidden;position:relative;background:var(--paper2)}
+.bar i{display:block;height:100%;transition:width .35s}
+.bar .mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.tens{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.tens i{height:12px;border:1.5px solid var(--edge);border-radius:3px;background:var(--paper2)}
+.tens i.on{background:#d9942a}.tens i.on.hot{background:var(--red)}
+
+/* harita */
+.map{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"mar kar kar kar" "ege ica ica dog" "akd akd gun gun";gap:5px;margin:10px 0}
+.tile{border:2px solid var(--edge);border-radius:9px;background:var(--paper2);padding:5px 5px 6px;text-align:left;box-shadow:2px 2px 0 var(--shadow);font-weight:400;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tile.l0{background:var(--p0s)}.tile.l1{background:var(--p1s)}.tile.l2{background:var(--p2s)}.tile.l3{background:var(--p3s)}
+.vn{display:grid;gap:1px;text-align:center}
+.vn span{display:flex;flex-direction:column;align-items:center;min-width:0;line-height:1.15}
+.vn b{font:700 17px Georgia,serif}
+.vn em{font-style:normal;font-size:10px;font-weight:700;color:#fff;border-radius:3px;min-width:15px;padding:0 2px}
+.vn u{text-decoration:none;font-size:9px;letter-spacing:-.5px;white-space:nowrap}
+.tile .n{font-weight:700;font-size:12.5px;line-height:1.15;display:flex;justify-content:space-between;gap:2px}
+.tile .n span{font-weight:700;background:var(--ink);color:var(--paper2);border-radius:4px;padding:0 4px;font-size:11px;align-self:flex-start}
+.tile .v{display:flex;justify-content:space-between;align-items:center;font:700 19px Georgia,serif;gap:2px}
+.tile .v small{font:600 10px system-ui,sans-serif;color:var(--mute);white-space:nowrap}
+.tile .org{font-size:11px}
+.split{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--other)}
+.split i{display:block}
+.tile.target{outline:4px solid var(--gold);outline-offset:-1px}
+.tile.dim{opacity:.35;box-shadow:none}
+.tile.picked{outline:4px dashed var(--ink)}
+
+/* kurumlar */
+.insts{display:grid;gap:4px}
+.inst{display:grid;grid-template-columns:minmax(112px,1fr) 1.3fr;align-items:center;gap:8px;padding:5px 8px;font-weight:600;text-align:left;box-shadow:none;border-width:1.5px;font-size:13.5px}
+.inst.c0{background:var(--p0s)}.inst.c1{background:var(--p1s)}.inst.c2{background:var(--p2s)}.inst.c3{background:var(--p3s)}
+.hold{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:8px}
+.hold small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track.t4{grid-template-columns:repeat(4,1fr)}
+.hold.two{grid-template-columns:1fr 36px;gap:6px}.hold.two small{text-align:right;font-weight:700}
+.inst.target{outline:4px solid var(--gold);outline-offset:-1px}.inst.dim{opacity:.35}
+.track{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+.track i{height:13px;border-radius:3px;border:1px solid var(--edge);background:var(--paper)}
+.track i.z{background:var(--line)}
+.track i.a0{background:var(--p0)}.track i.a1{background:var(--p1)}.track i.a2{background:var(--p2)}.track i.a3{background:var(--p3)}
+.chip{display:inline-block;color:#fff;border-radius:5px;padding:0 6px;white-space:nowrap}
+.seat{border:2px solid;border-radius:10px;padding:8px;margin:7px 0}
+select{font:inherit;font-size:14px;min-width:0;padding:8px 4px;border:2px solid var(--edge);border-radius:8px;background:var(--paper2);color:var(--ink)}
+.botmsg{margin:6px 0 2px;font-size:13.5px;min-height:2.9em}
+.news{text-align:left;max-height:32vh;overflow:auto}.news p{font-size:13px;margin:4px 0;border-left:3px solid var(--gold);padding-left:7px}
+table small{color:var(--mute);font-weight:400}
+
+/* alt eylem çubuğu */
+.dock{position:sticky;bottom:0;background:var(--paper);border-top:3px double var(--edge);padding:8px 0 calc(6px + env(safe-area-inset-bottom));margin-top:10px;z-index:5}
+.dock .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dock button{padding:6px 2px;font-size:12.5px;line-height:1.2;min-width:0}
+.dock button small{display:block;font-weight:500;font-size:10.5px;opacity:.75}
+.ap{font-size:18px;letter-spacing:3px}
+.hint{background:var(--ink);color:var(--paper2);border-radius:8px;padding:8px 10px;margin-bottom:7px;display:flex;gap:8px;align-items:center;font-size:13.5px}
+.hint span{flex:1}.hint button{color:var(--ink)}
+
+/* pencereler */
+#modal:empty{display:none}
+#modal{position:fixed;inset:0;background:rgba(30,22,14,.66);z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.sheet{background:var(--paper);border:3px solid var(--edge);border-radius:14px;padding:16px;width:100%;max-width:560px;max-height:calc((100vh - 26px) / var(--z,1));zoom:var(--z,1);overflow:auto;animation:pop .22s ease-out}
+.sheet.coup{background:#2a1512;color:#f6e7d8;border-color:var(--red)}
+.sheet.coup button{color:var(--ink)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.paperhead{border-bottom:3px double currentColor;padding-bottom:6px;margin-bottom:10px;text-align:center}
+.paperhead .yr{font:700 13px Georgia,serif;letter-spacing:3px}
+.effects{list-style:none;margin:8px 0}
+.effects li{border-left:4px solid var(--gold);padding:2px 0 2px 8px;margin:4px 0;font-size:14px}
+.card{border:2px solid var(--edge);border-radius:10px;background:var(--paper2);padding:10px;margin:8px 0}
+.card b{font-family:Georgia,serif;font-size:16px}
+
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0 10px}
+th,td{border-bottom:1px solid var(--line);padding:4px 3px;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.hemi{width:100%;height:auto;display:block;margin:4px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.tabs button{white-space:nowrap;flex:none}
+
+/* sıra devri */
+.veil{min-height:88vh;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px}
+.veil .big{font-size:64px;line-height:1}
+#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-180%);visibility:hidden;background:var(--ink);color:var(--paper2);padding:9px 14px;border-radius:9px;max-width:92vw;width:max-content;z-index:40;transition:transform .25s,visibility .25s;font-size:14px;pointer-events:none}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:359px){.tile .n{font-size:10.5px}.tile .n span{font-size:10px;padding:0 3px}.tile .v small{display:none}.dock button small{display:none}.dock .acts button{font-size:11px;padding:6px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* darbe tuşu */
+.coupbox{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.coupbox button{width:100%;font-size:15px}
+.coupbox.ready{border:2px solid var(--red)}
+.coupbox.ready button{background:var(--red);color:#fff}
+.coupbox ul{list-style:none;margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.coupbox li{margin:1px 0}.coupbox li.ok{color:var(--ink)}
+
+/* Türkiye haritası */
+.geo{margin:6px 0}
+.geo svg{display:block;width:100%;height:auto}
+.geo p{margin:2px 0 6px;font-size:12px}
+.land{stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;cursor:pointer;transition:fill .35s,opacity .2s}
+.land:hover{filter:brightness(1.14)}
+.land:focus{outline:none}
+.land:focus-visible{stroke:var(--gold);stroke-width:6}
+.land.dim{opacity:.3;cursor:default}
+.ring{fill:none;stroke-width:6;stroke-linejoin:round}
+.ring.seld{stroke:var(--ink)}
+.ring.target{stroke:var(--gold);stroke-width:7}
+.ring.picked{stroke:var(--ink);stroke-dasharray:14 9}
+.tag.dim{opacity:.35}
+.tag text{text-anchor:middle;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(20,14,8,.6);stroke-width:4;stroke-linejoin:round;fill:#fff}
+.tag .name{font-size:18px}
+.tag .seats{font-size:13.5px}
+.tag circle{stroke:#fff;stroke-width:2.2}
+.tag .num{font-size:16px;stroke:none}
+.tag .star{font-size:15px;fill:#ffd75e}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.cardgrid .card{margin:0;display:flex;flex-direction:column}.cardgrid .card .row{margin-top:auto}
+.cardgrid{margin-bottom:6px}
+tr.pick{cursor:pointer}tr.pick:hover td{background:var(--paper)}
+.sheet.big{max-width:860px}
+
+/* büyük ekran: üç sütun */
+#app.wide{max-width:none;padding:10px 14px 14px}
+.board{display:grid;grid-template-columns:265px minmax(0,1fr) 360px;gap:14px;align-items:start}
+.board .side{min-width:0}
+.board .scores,.board .scores.n3{grid-template-columns:1fr;gap:7px}
+.board .scores.n3 .score{padding:6px 9px;font-size:15px}
+.board .scores.n3 .sc{flex-direction:row;align-items:center}
+.board .news{max-height:max(100px, calc(100vh / var(--z,1) - 610px));overflow:auto}
+.board .meter .lab{flex-wrap:wrap}.board .meter .lab>span{white-space:nowrap}
+.board .geo svg{max-height:max(280px, calc(100vh / var(--z,1) - 370px))}
+.board .geo{margin:0}
+.board .panel{background:var(--paper2);border:2px solid var(--edge);border-radius:10px;padding:8px 12px}
+.board .panel h2{margin:0 0 4px}
+.board .panel table{margin:4px 0}
+.board .panel p{margin-bottom:5px}
+.board .dock{position:static;border-top:0;margin:0;padding:0}
+.board .dock .acts{grid-template-columns:repeat(2,1fr)}
+.board .dock .acts button{font-size:13.5px;padding:5px 4px}
+.board .insts{gap:3px}
+.board .inst{padding:4px 8px}
+
+/* parti amblemleri */
+.logo{width:1.3em;height:1.3em;vertical-align:-.3em;flex:none}
+.logo.lg{width:36px;height:36px}
+.logo.xl{width:92px;height:92px}
+.chip .logo{width:1.2em;height:1.2em}
+
+/* koyu görünüm */
+.koyu .hero h1 em{color:#ef7a6f}
+.koyu .land{stroke:#120f0b}
+.koyu #modal{background:rgba(0,0,0,.72)}
+.koyu .tens i.on{background:#d9942a}.koyu .tens i.on.hot{background:var(--red)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);height:30px}input[type=range]:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<div id="app"><noscript>Bu oyun için JavaScript gerekir.</noscript></div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<script>
+/* ===== Sabit veriler: bölgeler, kurumlar, olaylar, koz kartları ===== */
+const REGIONS = [
+  { id: 'mar', name: 'Marmara',        seats: 9, grup: 'sanayi' },
+  { id: 'kar', name: 'Karadeniz',      seats: 7, grup: 'kirsal' },
+  { id: 'ege', name: 'Ege',            seats: 7, grup: 'sanayi' },
+  { id: 'ica', name: 'İç Anadolu',     seats: 8, grup: 'kirsal' },
+  { id: 'dog', name: 'Doğu Anadolu',   seats: 5, grup: 'kirsal' },
+  { id: 'akd', name: 'Akdeniz',        seats: 6, grup: 'sanayi' },
+  { id: 'gun', name: 'Güneydoğu',      seats: 3, grup: 'kirsal' }
+];
+const TOTAL_SEATS = REGIONS.reduce((a, r) => a + r.seats, 0);
+const MAJORITY = Math.floor(TOTAL_SEATS / 2) + 1;
+
+const INSTS = [
+  { id: 'ordu',    name: 'Ordu',          icon: '🎖️', power: 'Darbe olursa hiç nüfuz kaybetmezsin.' },
+  { id: 'yargi',   name: 'Yargı',         icon: '⚖️', power: 'Rakip hamleleri nüfuzunu bir bölgede 1’in altına indiremez. Hükümetteysen kadrolaşman gerilim artırmaz. Muhalefetteysen hükümet “Kadrolaşma” yapamaz.' },
+  { id: 'basin',   name: 'Basın',         icon: '📰', power: 'Karalama kampanyaların gerilimi artırmaz.' },
+  { id: 'uni',     name: 'Üniversiteler', icon: '🎓', power: 'Turunun başında 1 fazla koz kartı çekersin.' },
+  { id: 'sendika', name: 'Sendikalar',    icon: '⚙️', power: 'Seçimde Marmara, Ege ve Akdeniz’de +1 güç alırsın.' },
+  { id: 'sermaye', name: 'İş Dünyası',    icon: '💼', power: 'Her turdaki ilk mitingin +2 nüfuz verir.' },
+  { id: 'emniyet', name: 'Emniyet',       icon: '🚓', power: 'Her turdaki ilk karalaman 2 nüfuz siler.' }
+];
+
+/* Partilerin güçleri eşittir; seçim yalnız ad ve renk içindir. İlk ikisinin sırası eski kayıtlar için sabit kalmalı. */
+const TEAMS = [
+  { name: 'Çınar Partisi', short: 'Çınar', ton: 'turkuaz', icon: '🌳', desc: 'merkez sol',  color: '#0d6b66', soft: '#d5eae6' },
+  { name: 'Başak Partisi', short: 'Başak', ton: 'turuncu', icon: '🌾', desc: 'merkez sağ',  color: '#a85400', soft: '#f7e2c6' },
+  { name: 'Kartal Partisi', short: 'Kartal', ton: 'kirmizi', icon: '🦅', desc: 'milliyetçi', color: '#8e2247', soft: '#f3d8e0' },
+  { name: 'Çark Partisi',  short: 'Çark', ton: 'mor',  icon: '🔧', desc: 'emek ve sosyalizm', color: '#5b3f99', soft: '#e3dbf2' },
+  { name: 'Hilal Partisi', short: 'Hilal', ton: 'yesil', icon: '🌙', desc: 'muhafazakâr', color: '#3f6b1e', soft: '#dfead0' },
+  { name: 'Güneş Partisi', short: 'Güneş', ton: 'mavi', icon: '☀️', desc: 'liberal',     color: '#1d5a96', soft: '#d6e5f4' },
+  /* tarihî partiler: kuruluş yılı bilgi amaçlıdır, hepsi oyunun başından itibaren seçilebilir */
+  { name: 'Cumhuriyet Halk Partisi', short: 'CHP', ton: 'kirmizi', icon: '🔴', desc: 'merkez sol', year: 1923, color: '#b3241f', soft: '#f6d9d6' },
+  { name: 'Demokrat Parti', short: 'DP', ton: 'mavi', icon: '🔵', desc: 'merkez sağ', year: 1946, color: '#1d5a96', soft: '#d6e5f4' },
+  { name: 'Millet Partisi', short: 'MP', ton: 'siyah', icon: '⚫', desc: 'muhafazakâr', year: 1948, color: '#3d3a36', soft: '#e0dcd4' },
+  { name: 'Adalet Partisi', short: 'AP', ton: 'turuncu', icon: '🟠', desc: 'merkez sağ', year: 1961, color: '#b85c00', soft: '#f8e1c3' },
+  { name: 'Türkiye İşçi Partisi', short: 'TİP', ton: 'mor', icon: '🟣', desc: 'sosyalist', year: 1961, color: '#5b3f99', soft: '#e3dbf2' },
+  { name: 'Milliyetçi Hareket Partisi', short: 'MHP', ton: 'kahve', icon: '🟤', desc: 'milliyetçi', year: 1969, color: '#5e3b2e', soft: '#e8dad2' },
+  { name: 'Millî Selâmet Partisi', short: 'MSP', ton: 'yesil', icon: '🟢', desc: 'muhafazakâr', year: 1972, color: '#2f6b2a', soft: '#dbead6' },
+  { name: 'Liberal Demokrat Parti', short: 'LDP', ton: 'sari', icon: '🟡', desc: 'liberal', year: 1994, color: '#8a6d00', soft: '#f6ecc0' }
+];
+
+/* Her dönem bir seçimle biter. */
+const PERIODS = [
+  { year: 1950, span: '1946–1950' }, { year: 1954, span: '1950–1954' },
+  { year: 1957, span: '1954–1957' }, { year: 1961, span: '1957–1961' },
+  { year: 1965, span: '1961–1965' }, { year: 1969, span: '1965–1969' },
+  { year: 1973, span: '1969–1973' }, { year: 1977, span: '1973–1977' }
+];
+
+/* Etki işlemleri:
+   ['inf', kim, bölgeler, n]  nüfuz       ['inst', kurum, kim, n]  kurum adımı
+   ['ten', n] gerilim         ['card', kim, n] kart   ['pp', kim, n] prestij
+   ['nogov'] hükümet düşer    ['sys'] nispi temsile geçiş
+   kim: gov, opp, both, lead (önde), trail (geride), self (karar veren), other */
+const EVENTS = [
+  /* 1946–1950 */
+  { id: 'e11', p: 1, year: 1945, title: 'Toprak Reformu Tartışması', text: 'Topraksız çiftçiye toprak dağıtmayı öngören kanun Meclis’te sert tartışma yarattı.',
+    choices: [ { label: 'Dağıtımı savun', ops: [['inf','self',['dog','gun'],1]] },
+               { label: 'Mülk sahiplerinin yanında dur', ops: [['inst','sermaye','self',1],['inf','self',['ege'],1]] } ] },
+  { id: 'e12', p: 1, year: 1946, title: 'Tartışmalı 1946 Seçimi', text: 'Açık oy, gizli sayım usulüyle yapılan seçim büyük itiraz topladı.',
+    ops: [['ten',1],['card','both',1]] },
+  { id: 'e13', p: 1, year: 1948, title: 'Marshall Yardımı', text: 'Amerikan yardımıyla tarımda makineleşme ve yol yapımı hız kazandı.',
+    choices: [ { label: 'Traktörleri köylere gönder', ops: [['inf','self',['ica','kar'],1]] },
+               { label: 'Yol ve liman yap', ops: [['inf','self',['mar','akd'],1]] } ] },
+  { id: 'e14', p: 1, year: 1949, title: 'Din Eğitimi Gündemi', text: 'Okullarda seçmeli din dersi ve yeni bir ilahiyat fakültesi ülkenin gündemine oturdu.',
+    choices: [ { label: 'Laiklik vurgusu yap', ops: [['inst','uni','self',1],['inf','self',['mar'],1]] },
+               { label: 'İnanç özgürlüğü vurgusu yap', ops: [['inf','self',['ica','dog'],1]] } ] },
+  { id: 'e15', p: 1, year: 1950, title: 'Yeni Seçim Kanunu', text: 'Gizli oy, açık sayım ve yargı gözetimi kabul edildi.',
+    ops: [['ten',-2],['card','both',1]] },
+  { id: 'e16', p: 1, year: 1946, title: 'Üniversitelere Özerklik', text: 'Yeni Üniversiteler Kanunu bilimsel ve yönetsel özerklik tanıdı.',
+    choices: [ { label: 'Özerkliği sahiplen', ops: [['inst','uni','self',1],['inf','self',['mar'],1]] },
+               { label: 'Devlet gözetimini savun', ops: [['inst','yargi','self',1],['inf','self',['ica'],1]] } ] },
+  { id: 'e17', p: 1, year: 1947, title: '12 Temmuz Beyannamesi', text: 'Cumhurbaşkanı, devletin iktidara ve muhalefete eşit davranacağını ilan etti.',
+    ops: [['ten',-2],['inst','basin','trail',1]] },
+
+  /* 1950–1954 */
+  { id: 'e21', p: 2, year: 1950, title: 'Kore Savaşı', text: 'Kore’ye asker gönderme kararı hem destek hem eleştiri aldı.',
+    choices: [ { label: 'Tugay gönder', ops: [['inst','ordu','self',1],['pp','self',1],['ten',1]] },
+               { label: 'Meclis’te tartışmaya aç', ops: [['inf','self',['ica'],1],['inst','basin','self',1]] } ] },
+  { id: 'e22', p: 2, year: 1951, title: 'Halkevleri Kapatılıyor', text: 'Tek parti döneminin kültür kurumları kapatıldı, mal varlıkları Hazine’ye geçti.',
+    ops: [['inst','uni','opp',1],['inf','gov',['ica'],1],['ten',1]] },
+  { id: 'e23', p: 2, year: 1952, title: 'NATO Üyeliği', text: 'Türkiye Batı ittifakına resmen katıldı.',
+    ops: [['pp','gov',1],['inst','ordu','gov',1]] },
+  { id: 'e24', p: 2, year: 1953, title: 'Rekor Hasat', text: 'Hava iyi gitti, ambarlar doldu; köylünün yüzü güldü.',
+    ops: [['inf','gov','kirsal',1]] },
+  { id: 'e25', p: 2, year: 1954, title: 'Yabancı Sermaye ve Petrol Kanunları', text: 'Yabancı yatırımın önünü açan yasalar Meclis gündeminde.',
+    choices: [ { label: 'Yatırıma kapıyı aç', ops: [['inst','sermaye','self',2]] },
+               { label: 'Millî denetimi koru', ops: [['inf','self',['mar','ege'],1],['inst','sendika','self',1]] } ] },
+  { id: 'e26', p: 2, year: 1950, title: 'Ezan Yeniden Arapça', text: 'Ezanın Arapça okunmasını cezalandıran hüküm kaldırıldı.',
+    choices: [ { label: 'Değişikliği sahiplen', ops: [['inf','self',['ica','dog','gun'],1],['inst','uni','other',1]] },
+               { label: 'Laiklik uyarısı yap', ops: [['inst','uni','self',1],['inst','ordu','self',1]] } ] },
+  { id: 'e27', p: 2, year: 1951, title: 'Şeker Fabrikaları Hamlesi', text: 'Pancar üreticisini sevindirecek yeni fabrikalar için yer aranıyor.',
+    choices: [ { label: 'İç Anadolu ve Karadeniz’e kur', ops: [['inf','self',['ica','kar'],1]] },
+               { label: 'Doğu illerine kur', ops: [['inf','self',['dog','gun'],1],['inst','sermaye','self',1]] } ] },
+
+  /* 1954–1957 */
+  { id: 'e31', p: 3, year: 1955, title: 'Enflasyon ve Kuyruklar', text: 'Fiyatlar yükseldi, temel mallarda darlık ve karaborsa başladı.',
+    ops: [['inf','gov','sanayi',-1],['ten',1]] },
+  { id: 'e32', p: 3, year: 1955, title: 'İspat Hakkı Tartışması', text: 'Gazetecilere iddialarını kanıtlama hakkı istendi; iktidar partisinden ayrılanlar yeni parti kurdu.',
+    ops: [['inf','gov',['ica'],-1],['inst','basin','opp',1]] },
+  { id: 'e33', p: 3, year: 1956, title: 'Basın ve Toplantı Yasaları', text: 'Yayınlara ve açık hava toplantılarına yeni kısıtlamalar gündemde.',
+    choices: [ { label: 'Yasaları sıkılaştır', ops: [['inst','basin','self',2],['ten',2]] },
+               { label: 'Geri adım at', ops: [['pp','self',1],['ten',-1],['inst','basin','other',1]] } ] },
+  { id: 'e34', p: 3, year: 1956, title: 'Baraj ve Fabrika Hamlesi', text: 'Ülkenin dört bir yanında temel atma törenleri birbirini izliyor.',
+    ops: [['inf','gov','rand3',1],['inst','sermaye','gov',1]] },
+  { id: 'e35', p: 3, year: 1957, title: 'Güç Birliği Arayışı', text: 'Muhalefet ortak liste aradı; seçim kanunundaki değişiklik bunu engelledi.',
+    ops: [['inf','opp','rand2',1],['ten',1]] },
+  { id: 'e36', p: 3, year: 1954, title: 'Zorunlu Emeklilik Yasası', text: '25 hizmet yılını dolduran memur, yargıç ve hocaların yaşa bakılmadan emekli edilmesinin yolu açıldı.',
+    ops: [['inst','yargi','gov',1],['inst','uni','opp',1],['ten',1]] },
+  { id: 'e37', p: 3, year: 1955, title: 'Bağdat Paktı', text: 'Türkiye ve Irak savunma antlaşması imzaladı; başka ülkeler de katıldı.',
+    ops: [['pp','gov',1],['inf','opp','rand1',1]] },
+
+  /* 1957–1961 */
+  { id: 'e41', p: 4, year: 1958, title: 'Büyük Devalüasyon', text: 'İstikrar programıyla liranın değeri sert biçimde düşürüldü.',
+    ops: [['inf','gov','sanayi',-1],['inst','sermaye','opp',1]] },
+  { id: 'e42', p: 4, year: 1958, title: 'Vatan Cephesi', text: 'İktidar, yurttaşları kendi safında birleşmeye çağıran bir kampanya başlattı.',
+    ops: [['inf','gov','rand2',1],['ten',2]] },
+  { id: 'e43', p: 4, year: 1959, title: 'Avrupa Ortaklığı Başvurusu', text: 'Avrupa Ekonomik Topluluğu’na ortaklık başvurusu yapıldı.',
+    ops: [['pp','gov',1],['inst','sermaye','gov',1]] },
+  { id: 'e44', p: 4, year: 1960, title: 'Tahkikat Komisyonu', text: 'Muhalefeti ve basını soruşturacak geniş yetkili bir Meclis komisyonu kuruldu.',
+    ops: [['inst','yargi','opp',1],['inst','basin','opp',1],['ten',3]] },
+  { id: 'e45', p: 4, year: 1960, title: 'Öğrenci Gösterileri', text: 'İstanbul ve Ankara’da üniversiteliler sokağa çıktı.',
+    ops: [['inst','uni','opp',2],['ten',2]] },
+  { id: 'e46', p: 4, year: 1959, title: 'Londra Uçak Kazası', text: 'Başbakan’ın uçağı Londra yakınlarında düştü; Başbakan kazadan sağ kurtuldu.',
+    ops: [['inf','gov','rand3',1],['ten',-2]] },
+  { id: 'e47', p: 4, year: 1959, title: 'Uşak Olayları', text: 'Ana muhalefet liderine Uşak gezisinde saldırıldı; siyaset iyice sertleşti.',
+    ops: [['inf','opp',['ege'],1],['inst','emniyet','gov',1],['ten',2]] },
+
+  /* 1961–1965 */
+  { id: 'e51', p: 5, year: 1963, title: 'Grev ve Toplu Sözleşme Hakkı', text: 'Sendikalar ve işverenler için yeni kurallar belirleniyor.',
+    choices: [ { label: 'Grev hakkını sahiplen', ops: [['inst','sendika','self',2]] },
+               { label: 'İşverenin kaygılarını savun', ops: [['inst','sermaye','self',2],['inf','self',['mar'],1]] } ] },
+  { id: 'e52', p: 5, year: 1963, title: 'Planlı Kalkınma', text: 'İlk beş yıllık kalkınma planı uygulamaya girdi.',
+    ops: [['inf','gov','rand3',1]] },
+  { id: 'e53', p: 5, year: 1963, title: 'Ankara Anlaşması', text: 'Avrupa Ekonomik Topluluğu ile ortaklık anlaşması imzalandı.',
+    ops: [['pp','gov',1],['inst','sermaye','gov',1]] },
+  { id: 'e54', p: 5, year: 1964, title: 'TRT Kuruluyor', text: 'Özerk radyo ve televizyon kurumu yayın hayatını düzenlemeye başladı.',
+    ops: [['inst','basin','trail',1],['card','both',1]] },
+  { id: 'e55', p: 5, year: 1964, title: 'Johnson Mektubu', text: 'ABD Başkanı’nın Kıbrıs konusundaki uyarı mektubu büyük tepki yarattı.',
+    ops: [['inf','gov',['mar'],-1],['inst','ordu','opp',1],['ten',1]] },
+  { id: 'e56', p: 5, year: 1961, title: 'Almanya’ya İşçi Göçü', text: 'Batı Almanya ile işgücü anlaşması imzalandı; trenler yola çıkıyor.',
+    choices: [ { label: 'Göçü teşvik et', ops: [['inf','self',['ica','kar','dog'],1]] },
+               { label: 'Yerli sanayiyi öne çıkar', ops: [['inst','sermaye','self',1],['inst','sendika','self',1]] } ] },
+  { id: 'e57', p: 5, year: 1962, title: 'Aydemir’in Darbe Girişimi', text: 'Harp Okulu komutanının öncülük ettiği kalkışma bastırıldı.',
+    ops: [['inst','ordu','neutral',2],['ten',2]] },
+
+  /* 1965–1969 */
+  { id: 'e61', p: 6, year: 1965, title: 'Sosyalistler Meclis’te', text: 'Küçük partiler “millî bakiye” sistemiyle Meclis’e girdi; merkez partiler konum arıyor.',
+    choices: [ { label: 'Emek gündemine sahip çık', ops: [['inf','self','sanayi',1]] },
+               { label: 'Kırsala yönel', ops: [['inf','self',['ica','kar','dog'],1]] } ] },
+  { id: 'e62', p: 6, year: 1967, title: 'DİSK Kuruluyor', text: 'İşçi hareketinde yeni bir konfederasyon doğdu.',
+    ops: [['inst','sendika','opp',2],['ten',1]] },
+  { id: 'e63', p: 6, year: 1968, title: 'Öğrenci Hareketi', text: 'Dünyayı saran dalgayla üniversitelerde boykot ve işgaller başladı.',
+    ops: [['inst','uni','trail',1],['card','both',1],['ten',2]] },
+  { id: 'e64', p: 6, year: 1968, title: 'Gurbetten Döviz', text: 'Avrupa’daki işçilerin gönderdiği para ekonomiyi rahatlattı.',
+    ops: [['inf','gov',['ica','kar'],1],['inst','sermaye','gov',1]] },
+  { id: 'e65', p: 6, year: 1969, title: '6. Filo Protestoları', text: 'Amerikan donanmasının ziyaretleri gösterilere yol açtı.',
+    ops: [['inf','gov',['mar'],-1],['inst','emniyet','gov',1],['ten',2]] },
+  { id: 'e66', p: 6, year: 1966, title: 'Varto Depremi', text: 'Muş’un Varto ilçesi merkezli depremde binlerce kişi öldü; yardımın yetersizliği tartışıldı.',
+    ops: [['inf','gov',['dog'],-1],['inst','basin','opp',1]] },
+  { id: 'e67', p: 6, year: 1969, title: 'Siyasi Haklar Krizi', text: 'Eski Demokrat Partililerin siyasi haklarını geri veren teklif Meclis’ten geçti; ordu karşı çıktı.',
+    choices: [ { label: 'Hakların iadesini savun', ops: [['inf','self',['ege','mar','akd'],1],['inst','ordu','other',1],['ten',1]] },
+               { label: 'Ordunun uyarısını dinle', ops: [['inst','ordu','self',1],['ten',-1]] } ] },
+
+  /* 1969–1973 */
+  { id: 'e71', p: 7, year: 1970, title: '15–16 Haziran Yürüyüşü', text: 'Sendika yasasındaki değişikliğe karşı on binlerce işçi yürüdü.',
+    ops: [['inst','sendika','opp',1],['inf','gov',['mar'],-1],['ten',2]] },
+  { id: 'e72', p: 7, year: 1970, title: 'Boğaz Köprüsü Temeli', text: 'İki kıtayı bağlayacak köprünün inşaatı başladı.',
+    ops: [['inf','gov',['mar'],2]] },
+  { id: 'e73', p: 7, year: 1970, title: 'Yeni Devalüasyon', text: 'Lira yeniden değer kaybetti; ihracatçı sevindi, tüketici zorlandı.',
+    ops: [['inf','gov','sanayi',-1],['inst','sermaye','gov',1]] },
+  { id: 'e74', p: 7, year: 1971, title: '12 Mart Muhtırası', text: 'Ordu yönetimi muhtıra verdi; hükümet istifa etti, “partiler üstü” kabineler kuruldu.',
+    ops: [['nogov'],['inst','ordu','neutral',1],['ten',-3]] },
+  { id: 'e75', p: 7, year: 1971, title: 'Haşhaş Ekim Yasağı', text: 'ABD baskısı altında haşhaş ekimi yasaklandı; üretici iller etkilendi.',
+    ops: [['inf','gov',['ege','ica'],-1]] },
+  { id: 'e76', p: 7, year: 1971, title: 'TÜSİAD Kuruluyor', text: 'Büyük sanayici ve iş adamları kendi derneklerini kurdu.',
+    choices: [ { label: 'İş dünyasına yakın dur', ops: [['inst','sermaye','self',2]] },
+               { label: 'Küçük esnafı savun', ops: [['inf','self',['ica','kar','akd'],1]] } ] },
+  { id: 'e77', p: 7, year: 1973, title: 'Cumhurbaşkanlığı Krizi', text: 'Ordunun öne çıkardığı aday seçilemedi; günler süren turların ardından yeni bir isim arandı.',
+    choices: [ { label: 'Uzlaşma adayını destekle', ops: [['pp','self',1],['ten',-2]] },
+               { label: 'Ordunun adayını destekle', ops: [['inst','ordu','self',2],['ten',1]] } ] },
+
+  /* 1973–1977 */
+  { id: 'e81', p: 8, year: 1973, title: 'Petrol Krizi', text: 'Dünyada petrol fiyatı katlandı; döviz ve akaryakıt sıkıntısı başladı.',
+    ops: [['inf','gov','sanayi',-1],['ten',1]] },
+  { id: 'e82', p: 8, year: 1974, title: 'Kıbrıs Barış Harekâtı', text: 'Ada’daki darbenin ardından Türk Silahlı Kuvvetleri Kıbrıs’a çıktı.',
+    ops: [['pp','gov',2],['inst','ordu','gov',1]] },
+  { id: 'e83', p: 8, year: 1975, title: 'Silah Ambargosu', text: 'ABD Kongresi Türkiye’ye silah satışını durdurdu.',
+    ops: [['inf','gov','rand2',-1],['ten',1]] },
+  { id: 'e84', p: 8, year: 1975, title: 'Koalisyon Pazarlıkları', text: 'Meclis aritmetiği küçük partileri kilit hâle getirdi.',
+    choices: [ { label: 'Kadro tavizi ver', ops: [['inst','emniyet','self',2],['ten',2]] },
+               { label: 'Taviz verme', ops: [['pp','self',1],['ten',-1],['inf','other','rand1',1]] } ] },
+  { id: 'e85', p: 8, year: 1977, title: 'Elektrik Kesintileri', text: 'Enerji ve döviz darlığı günlük hayata yansıdı.',
+    ops: [['inf','gov','rand3',-1],['inst','basin','opp',1]] },
+  { id: 'e86', p: 8, year: 1974, title: 'Genel Af', text: 'Cumhuriyet’in 50. yılı için hazırlanan af yasası, kapsamıyla büyük tartışma yarattı.',
+    choices: [ { label: 'Affı geniş tut', ops: [['inst','uni','self',1],['inf','self',['mar','ege'],1],['ten',1]] },
+               { label: 'Affı dar tut', ops: [['inst','emniyet','self',1],['inf','self',['ica'],1]] } ] },
+  { id: 'e87', p: 8, year: 1976, title: 'DGM Direnişi', text: 'Devlet Güvenlik Mahkemeleri yasasına karşı on binlerce işçi iş bıraktı.',
+    ops: [['inst','sendika','opp',1],['inst','yargi','gov',1],['ten',2]] },
+  { id: 'e18', p: 1, year: 1945, title: 'Dörtlü Takrir', text: 'Dört milletvekili, parti içinde daha fazla demokrasi isteyen bir önerge verdi.',
+    choices: [ { label: 'Çok partili hayatı savun', ops: [['inst','basin','self',1],['inf','self',['ege'],1]] },
+               { label: 'Birlik çağrısı yap', ops: [['ten',-1],['inf','self',['ica'],1]] } ] },
+  { id: 'e19', p: 1, year: 1946, title: '7 Eylül Kararları', text: 'Liranın değeri düşürüldü; ithal mallar bir anda pahalandı.',
+    ops: [['inf','gov','sanayi',-1],['inf','opp',['mar'],1],['inst','sermaye','neutral',1]] },
+  { id: 'e28', p: 2, year: 1952, title: 'Türk-İş Kuruluyor', text: 'İşçi sendikaları tek bir konfederasyon çatısı altında birleşti.',
+    choices: [ { label: 'Sendikaları destekle', ops: [['inst','sendika','self',2],['inst','sermaye','neutral',1]] },
+               { label: 'İşverenlerin yanında dur', ops: [['inst','sermaye','self',2]] } ] },
+  { id: 'e29', p: 2, year: 1954, title: 'Köy Enstitüleri Kapatılıyor', text: 'Köy Enstitüleri ilköğretmen okullarıyla birleştirildi.',
+    choices: [ { label: 'Kararı eleştir', ops: [['inst','uni','self',1],['inf','self',['ege','akd'],1],['ten',1]] },
+               { label: 'Kararı savun', ops: [['inf','self',['ica','dog'],1]] } ] },
+  { id: 'e38', p: 3, year: 1954, title: 'Kırşehir İlçe Yapılıyor', text: 'Muhalefete oy veren Kırşehir il olmaktan çıkarıldı.',
+    ops: [['inf','opp',['ica'],1],['inst','yargi','neutral',1],['ten',1]] },
+  { id: 'e39', p: 3, year: 1956, title: 'Orta Doğu Teknik Üniversitesi', text: 'Ankara’da İngilizce eğitim veren yeni bir teknik üniversite kuruldu.',
+    choices: [ { label: 'Kampüse büyük bütçe ayır', ops: [['inst','uni','self',2]] },
+               { label: 'Parayı taşraya harca', ops: [['inf','self',['dog','gun'],1]] } ] },
+  { id: 'e48', p: 4, year: 1959, title: 'Londra ve Zürih Antlaşmaları', text: 'Kıbrıs’ta bağımsız bir cumhuriyet kurulması üzerinde anlaşıldı.',
+    choices: [ { label: 'Antlaşmayı başarı say', ops: [['inst','ordu','self',1],['inf','self',['mar'],1]] },
+               { label: 'Taviz verildiğini söyle', ops: [['inf','self',['akd','kar'],1],['ten',1]] } ] },
+  { id: 'e49', p: 4, year: 1960, title: '147’ler Olayı', text: '147 öğretim üyesi bir yasayla üniversiteden uzaklaştırıldı.',
+    choices: [ { label: 'Hocalara sahip çık', ops: [['inst','uni','self',2],['inst','ordu','neutral',1]] },
+               { label: 'Kararı destekle', ops: [['inst','ordu','self',1],['ten',1]] } ] },
+  { id: 'e58', p: 5, year: 1962, title: 'Küba Füze Krizi', text: 'Dünya nükleer savaşın eşiğinden döndü; Türkiye’deki Jüpiter füzeleri pazarlık konusu oldu.',
+    choices: [ { label: 'İttifaka bağlılık vurgula', ops: [['inst','ordu','self',1],['inst','sermaye','self',1]] },
+               { label: 'Bağımsız dış politika iste', ops: [['inst','uni','self',1],['inst','sendika','self',1]] } ] },
+  { id: 'e59', p: 5, year: 1965, title: 'Nüfus Planlaması Yasası', text: 'Devlet aile planlamasını serbest bırakan bir yasa çıkardı.',
+    choices: [ { label: 'Yasayı savun', ops: [['inf','self',['mar','ege'],1]] },
+               { label: 'Kalabalık aileyi öv', ops: [['inf','self',['dog','gun'],1]] } ] },
+  { id: 'e68', p: 6, year: 1966, title: 'Keban Barajı', text: 'Fırat üzerinde dev bir barajın temeli atıldı.',
+    ops: [['inf','gov',['dog','gun'],1],['inst','sermaye','gov',1],['card','opp',1]] },
+  { id: 'e69', p: 6, year: 1968, title: 'İlk Televizyon Yayını', text: 'TRT Ankara’da deneme yayınlarına başladı.',
+    choices: [ { label: 'Ekranı iyi kullan', ops: [['inf','self','rand3',1],['card','self',1]] },
+               { label: 'Meydanları tercih et', ops: [['inf','self','kirsal',1],['ten',1]] } ] },
+  { id: 'e78', p: 7, year: 1971, title: 'Sıkıyönetim', text: 'Birçok ilde sıkıyönetim ilan edildi; gazeteler kapatıldı.',
+    ops: [['inst','ordu','neutral',1],['inst','basin','neutral',2],['inst','uni','neutral',1],['ten',-2]] },
+  { id: 'e79', p: 7, year: 1971, title: 'Anayasa Değişiklikleri', text: 'Temel hak ve özgürlükleri sınırlayan değişiklikler Meclis’e geldi.',
+    choices: [ { label: 'Düzeni savun', ops: [['inst','emniyet','self',1],['inst','ordu','self',1],['ten',-1]] },
+               { label: 'Özgürlükleri savun', ops: [['inst','uni','self',1],['inst','yargi','self',1],['inf','self',['mar'],1]] } ] },
+  { id: 'e88', p: 8, year: 1974, title: 'Haşhaş Yasağı Kalkıyor', text: 'Haşhaş ekimi dış baskıya rağmen denetimli olarak yeniden serbest bırakıldı.',
+    ops: [['inf','gov',['ege','ica'],1],['inst','ordu','gov',1],['card','opp',1]] },
+  { id: 'e89', p: 8, year: 1975, title: 'Lice Depremi', text: 'Diyarbakır’ın Lice ilçesi büyük bir depremle yıkıldı.',
+    choices: [ { label: 'Bölgede seferber ol', ops: [['inf','self',['gun','dog'],1],['ten',-1]] },
+               { label: 'Hükümetin hazırlığını sorgula', ops: [['inf','gov',['gun'],-1],['inst','basin','self',1],['ten',1]] } ] }
+];
+
+const CONSTITUTION = { id: 'anayasa', year: 1961, title: '1961 Anayasası',
+  text: 'Anayasa Mahkemesi, çift meclis ve nispi temsil geldi. Bundan böyle sandalyeler oy gücüne göre paylaşılır.',
+  ops: [['sys'],['ten',-2]] };
+
+/* Koz kartları. pick: hedef seçimi. rol: yalnızca hükümet (gov) / muhalefet (opp). */
+const CARDS = [
+  { id: 'radyo', n: 4, name: 'Radyo Konuşması', text: 'Seçtiğin bölgede +2 nüfuz.', pick: [{ t: 'region' }], ops: [['inf','self','T0',2]] },
+  { id: 'gezi', n: 3, name: 'Köy Gezisi', text: 'İki farklı kırsal bölgede (Karadeniz, İç Anadolu, Doğu, Güneydoğu) +1 nüfuz.', pick: [{ t: 'region', grup: 'kirsal' }, { t: 'region', grup: 'kirsal' }], ops: [['inf','self','T0',1],['inf','self','T1',1]] },
+  { id: 'fabrika', n: 3, name: 'Fabrika Ziyareti', text: 'İki farklı sanayi bölgesinde (Marmara, Ege, Akdeniz) +1 nüfuz.', pick: [{ t: 'region', grup: 'sanayi' }, { t: 'region', grup: 'sanayi' }], ops: [['inf','self','T0',1],['inf','self','T1',1]] },
+  { id: 'manset', n: 3, name: 'Manşet Savaşı', text: 'Basın desteği sana +%25. Seçtiğin bölgede rakip −1 nüfuz.', pick: [{ t: 'region', opp: 1 }], ops: [['inst','basin','self',1],['inf','other','T0',-1]] },
+  { id: 'temel', n: 3, name: 'Temel Atma Töreni', rol: 'gov', text: 'Yalnız hükümet: seçtiğin bölgede +2 nüfuz, İş Dünyası desteği sana +%25.', pick: [{ t: 'region' }], ops: [['inf','self','T0',2],['inst','sermaye','self',1]] },
+  { id: 'yolsu', n: 2, name: 'Yol, Su, Elektrik', rol: 'gov', text: 'Yalnız hükümet: üç farklı bölgede +1 nüfuz.', pick: [{ t: 'region' }, { t: 'region' }, { t: 'region' }], ops: [['inf','self','T0',1],['inf','self','T1',1],['inf','self','T2',1]] },
+  { id: 'gensoru', n: 3, name: 'Gensoru Önergesi', rol: 'opp', text: 'Yalnız muhalefet: iki farklı bölgede bir hükümet partisi −1 nüfuz. Gerilim +1.', pick: [{ t: 'region', opp: 1 }, { t: 'region', opp: 1, optional: true }], ops: [['inf','other','T0',-1],['inf','other','T1',-1],['ten',1]] },
+  { id: 'yuruyus', n: 3, name: 'Büyük Yürüyüş', rol: 'opp', text: 'Yalnız muhalefet: seçtiğin bölgede sen +2, seçtiğin hükümet partisi −1. Gerilim +1.', pick: [{ t: 'region' }], ops: [['inf','self','T0',2],['inf','other','T0',-1],['ten',1]] },
+  { id: 'sagduyu', n: 3, name: 'Sağduyu Çağrısı', text: 'Gerilim −3 ve 1 kart çek.', pick: [], ops: [['ten',-3],['card','self',1]] },
+  { id: 'burs', n: 2, name: 'Burs ve Yurt Sözü', text: 'Üniversiteler desteği sana +%50.', pick: [], ops: [['inst','uni','self',2]] },
+  { id: 'yemek', n: 2, name: 'İş Dünyası Buluşması', text: 'İş Dünyası desteği sana +%50.', pick: [], ops: [['inst','sermaye','self',2]] },
+  { id: 'kongre', n: 2, name: 'Sendika Kongresi', text: 'Sendikalar desteği sana +%50.', pick: [], ops: [['inst','sendika','self',2]] },
+  { id: 'kurultay', n: 2, name: 'Hukukçular Kurultayı', text: 'Yargı desteği sana +%50.', pick: [], ops: [['inst','yargi','self',2]] },
+  { id: 'emekli', n: 2, name: 'Kışla Kulisi', text: 'Ordu desteği sana +%50. Gerilim +2.', pick: [], ops: [['inst','ordu','self',2],['ten',2]] },
+  { id: 'tayin', n: 2, name: 'Emniyet Tayinleri', text: 'Emniyet desteği sana +%50. Gerilim +1.', pick: [], ops: [['inst','emniyet','self',2],['ten',1]] },
+  { id: 'seferber', n: 3, name: 'Teşkilat Seferberliği', text: 'Nüfuzun olan ve henüz teşkilatın olmayan bir bölgeye bedava teşkilat kur.', pick: [{ t: 'region', noorg: 1, own: 1 }], ops: [['org','T0']] },
+  { id: 'transfer', n: 2, name: 'Milletvekili Transferi', text: 'Rakibin en az 2 nüfuzu olan bölgede rakip −1, sen +1. Gerilim +1.', pick: [{ t: 'region', opp: 2 }], ops: [['inf','other','T0',-1],['inf','self','T0',1],['ten',1]] },
+  { id: 'afis', n: 3, name: 'Afiş Savaşı', text: 'Seçtiğin bölgede rakip −2 nüfuz. Gerilim +1.', pick: [{ t: 'region', opp: 1 }], ops: [['inf','other','T0',-2],['ten',1]] },
+  { id: 'kulis', n: 2, name: 'Meclis Kulisi', text: '2 kart çek.', pick: [], ops: [['card','self',2]] },
+  { id: 'musahit', n: 2, name: 'Sandık Müşahitleri', text: 'Sıradaki seçimde iki farklı bölgede +1 güç.', pick: [{ t: 'region' }, { t: 'region' }], ops: [['bonus','T0'],['bonus','T1']] },
+  { id: 'otobus', n: 2, name: 'Seçim Otobüsü', text: 'İki farklı bölgede +1 nüfuz.', pick: [{ t: 'region' }, { t: 'region' }], ops: [['inf','self','T0',1],['inf','self','T1',1]] },
+  { id: 'meydan', n: 2, name: 'Büyük Meydan Mitingi', text: 'Seçtiğin bölgede +3 nüfuz. Gerilim +2.', pick: [{ t: 'region' }], ops: [['inf','self','T0',3],['ten',2]] },
+  { id: 'gazete', n: 2, name: 'Parti Gazetesi', text: 'Basın desteği sana +%50.', pick: [], ops: [['inst','basin','self',2]] },
+  { id: 'genclik', n: 2, name: 'Gençlik Kolları', text: 'Seçtiğin bölgede +1 nüfuz. Üniversiteler desteği sana +%25.', pick: [{ t: 'region' }], ops: [['inf','self','T0',1],['inst','uni','self',1]] },
+  { id: 'esnaf', n: 3, name: 'Esnaf Turu', text: 'Seçtiğin bölgede +1 nüfuz ve 1 kart çek.', pick: [{ t: 'region' }], ops: [['inf','self','T0',1],['card','self',1]] },
+  { id: 'bildiri', n: 2, name: 'Ortak Bildiri', text: 'Seçtiğin bölgede +1 nüfuz. Gerilim −2.', pick: [{ t: 'region' }], ops: [['inf','self','T0',1],['ten',-2]] },
+  { id: 'hemsehri', n: 2, name: 'Hemşehri Dernekleri', text: 'Rastgele 3 bölgede +1 nüfuz.', pick: [], ops: [['inf','self','rand3',1]] },
+  { id: 'dosya', n: 2, name: 'Gizli Dosya', text: 'Bir rakip bir veya iki bölgede −1 nüfuz. Gerilim +2.', pick: [{ t: 'region', opp: 1 }, { t: 'region', opp: 1, optional: true }], ops: [['inf','other','T0',-1],['inf','other','T1',-1],['ten',2]] },
+  { id: 'taban', n: 2, name: 'Taban Fiyat Müjdesi', rol: 'gov', text: 'Yalnız hükümet: bütün kırsal bölgelerde +1 nüfuz. İş Dünyası desteği (kimdeyse) %25 azalır.', pick: [], ops: [['inf','self','kirsal',1],['inst','sermaye','neutral',1]] },
+  { id: 'protesto', n: 2, name: 'Protesto Mitingi', rol: 'opp', text: 'Yalnız muhalefet: Üniversiteler ve Sendikalar desteği sana +%25. Gerilim +1.', pick: [], ops: [['inst','uni','self',1],['inst','sendika','self',1],['ten',1]] },
+  { id: 'arabulucu', n: 2, name: 'Arabulucu Heyet', text: 'Gerilim −2. Yargı desteği sana +%25.', pick: [], ops: [['ten',-2],['inst','yargi','self',1]] },
+  { id: 'nobet', n: 2, name: 'Sandık Nöbeti', text: 'Sıradaki seçimde seçtiğin bölgede +2 güç.', pick: [{ t: 'region' }], ops: [['bonus','T0',2]] }
+];
+
+/* ===== Parti amblemleri: bu oyun için çizilmiş basit simgeler (partilerin gerçek logoları değildir) ===== */
+const gear = () => { const pts = []; for (let i = 0; i < 8; i++) [[-13, 8], [-7, 11.2], [7, 11.2], [13, 8]].forEach(([d, r]) => { const a = (i * 45 + d) * Math.PI / 180; pts.push((16 + r * Math.cos(a)).toFixed(1) + ' ' + (16 + r * Math.sin(a)).toFixed(1)); }); return 'M' + pts.join('L') + 'ZM16 12.2a3.8 3.8 0 1 0 .01 0Z'; };
+const LOGOS = {
+  'Çınar': () => '<path d="M16 4.5l2.6 5.2 4.6-1.6-1.3 5.2 5.1 1.2-4.2 3.6 2 3.6-6-.9-1.8 3.2V27.5h-2V24l-1.8-3.2-6 .9 2-3.6L5 14.5l5.1-1.2-1.3-5.2 4.6 1.6z"/>',
+  'Başak': () => '<path d="M16 28V12" stroke="#fff" stroke-width="1.8"/><ellipse cx="16" cy="8.5" rx="2.2" ry="4.2"/>' + [13.5, 19].map(y => `<ellipse cx="12.3" cy="${y}" rx="2.1" ry="4.2" transform="rotate(-38 12.3 ${y})"/><ellipse cx="19.7" cy="${y}" rx="2.1" ry="4.2" transform="rotate(38 19.7 ${y})"/>`).join(''),
+  'Kartal': () => '<path d="M16 8c1.7 0 2.5 1.3 2.5 2.8l2.1.8-2.1 1v2c2.6-1 4.6-3.6 9.1-4.3-.8 1.9-1.7 2.6-3.1 3.100.9.2 1.9.1 2.800-.2-1 1.800-2.400 2.600-4 2.900.8.3 1.600.4 2.400.300-1.600 2.400-4.300 3-7 3.100l1.500 5.200-2.500-1.500L16 25.500l-1.700-2.300-2.500 1.500 1.500-5.200c-2.700-.1-5.400-.7-7-3.100.8.100 1.600 0 2.400-.3-1.600-.3-3-1.100-4-2.900.9.300 1.900.4 2.800.200-1.400-.5-2.300-1.200-3.100-3.100 4.500.7 6.500 3.300 9.100 4.300v-3c0-2 1-3.600 2.500-3.600z"/>',
+  'Çark': () => `<path fill-rule="evenodd" d="${gear()}"/>`,
+  'Hilal': () => '<path d="M20.500 8.200A9.200 9.200 0 1 0 20.500 23.800A8 8 0 1 1 20.500 8.200Z"/>',
+  'Güneş': () => '<circle cx="16" cy="16" r="5.3"/><path d="M16 4.500v4M16 23.500v4M4.500 16h4M23.500 16h4M7.900 7.900l2.800 2.800M21.300 21.300l2.800 2.800M24.100 7.900l-2.800 2.800M10.700 21.300l-2.800 2.800" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>',
+  'CHP': () => '<path d="M15.200 11c-2.600-1.800-5.700-2.100-8.700-1.300v12.800c3-.8 6.100-.5 8.700 1.300zM16.800 11c2.600-1.800 5.700-2.100 8.700-1.300v12.800c-3-.8-6.100-.5-8.700 1.300z"/>',
+  'DP': () => '<path d="M4 11h24v13h-3v-3a4 4 0 0 0-8 0v3h-2v-3a4 4 0 0 0-8 0v3H4z"/>',
+  'MP': c => `<path d="M16 3.500l5.500 6v2h-11v-2zM11.500 12h9v15h-9z"/><circle cx="16" cy="17" r="3.3" fill="${c}"/><path d="M16 15v2h1.800" stroke="#fff" stroke-width="1.2" fill="none"/>`,
+  'AP': c => `<path d="M6 8.500h20l-2.200 11H8.200z"/><path d="M11 11v6M16 11v6M21 11v6" stroke="${c}" stroke-width="2"/><path d="M6 23.500q2.500-2.600 5 0t5 0t5 0t5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  'TİP': () => '<path d="M7.500 20.500v-1.500a8.500 8.500 0 0 1 6-8.100V9h5v1.900a8.500 8.500 0 0 1 6 8.100v1.500z"/><rect x="4.500" y="21.500" width="23" height="3.500" rx="1.7"/>',
+  'MHP': () => '<path d="M3.500 24L12 9.500l4.800 8.200 3.200-4.700 8.500 11z"/>',
+  'MSP': () => '<path d="M6.500 26V15.500a9.500 9.500 0 0 1 19 0V26h-5V15.500a4.500 4.500 0 0 0-9 0V26z"/>',
+  'LDP': () => '<circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M21.500 10.500l-3.700 7.300-7.300 3.700 3.700-7.300z"/>'
+};
+function logo(t, cls) {
+  return `<svg class="logo ${cls || ''}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="${t.color}" stroke="rgba(255,255,255,.65)" stroke-width="1.4"/><g fill="#fff">${LOGOS[t.short](t.color)}</g></svg>`;
+}
+
+/* ===== Arka plan müziği: bu oyun için yazılmış özgün bir nihavend ezgisi, tarayıcıda sentezlenir ===== */
+const MUSIC_RATE = 22050, MUSIC_BPM = 84;
+const NOTE = n => { const m = /^([A-G])(#|b)?(\d)$/.exec(n), s = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); return 440 * Math.pow(2, (s + 12 * (+m[3] + 1) - 69) / 12); };
+/* her ölçü 8 sekizlik; "nota:süre", - sus */
+const TUNE_A = ['A4:2 Bb4:1 A4:1 G4:2 F4:2', 'E4:1 F4:1 G4:2 F4:4', 'G4:2 A4:1 G4:1 F4:2 E4:2', 'F4:1 E4:1 D4:6',
+  'A4:2 D5:2 C5:1 Bb4:1 A4:2', 'Bb4:1 C5:1 Bb4:2 A4:4', 'G4:1 A4:1 Bb4:2 A4:1 G4:1 F4:1 E4:1', 'D4:4 -:4'];
+const TUNE_B = ['D5:3 C#5:1 D5:2 A4:2', 'Bb4:2 C5:1 Bb4:1 A4:4', 'C5:2 D5:1 C5:1 Bb4:2 A4:2', 'G4:2 A4:1 Bb4:1 A4:4',
+  'F4:1 G4:1 A4:2 D5:2 C5:2', 'Bb4:2 A4:1 G4:1 F4:2 G4:2', 'A4:2 G4:1 F4:1 E4:2 C#4:2', 'D4:6 -:2'];
+const CHORDS = { Dm: ['D3', 'A3', 'F3'], Gm: ['G2', 'D3', 'Bb2'], C: ['C3', 'G3', 'E3'], A: ['A2', 'E3', 'C#3'] };
+const HARM_A = ['Dm', 'Dm', 'Gm', 'Dm', 'Dm', 'Gm', 'A', 'Dm'], HARM_B = ['Dm', 'Gm', 'C', 'Gm', 'Dm', 'Gm', 'A', 'Dm'];
+
+/* bütün parçayı tek döngü olarak örnek dizisine yazar; sona taşan kuyruklar başa sarar */
+function composeMusic() {
+  const step = Math.round(MUSIC_RATE * 30 / MUSIC_BPM); /* bir sekizlik */
+  const sections = [ /* ezgi, armoni, vurmalı, tremolo, ses */
+    [TUNE_A, HARM_A, true, false, 1], [TUNE_A, HARM_A, true, true, 0.9], [TUNE_B, HARM_B, true, false, 1],
+    [TUNE_A.slice(0, 4), HARM_A.slice(0, 4), false, false, 0.7], [TUNE_B, HARM_B, true, true, 0.9]];
+  const bars = sections.reduce((a, s) => a + s[0].length, 0), N = bars * 8 * step, out = new Float32Array(N);
+  let seed = 7; const noise = () => { seed = (seed * 16807) % 2147483647; return seed / 1073741823.5 - 1; };
+  const put = (at, i, v) => { out[(at + i) % N] += v; };
+  /* tel sesi (Karplus-Strong) */
+  function pluck(at, f, dur, amp, bright) {
+    const d = MUSIC_RATE / f - 0.5, di = Math.floor(d), fr = d - di, len = Math.round(dur * MUSIC_RATE), y = new Float32Array(len);
+    /* mızrap vuruşu: yumuşatılmış, ortalaması sıfır, her notada aynı güçte bir gürültü parçası */
+    const n = di + 2; let ex = Float32Array.from({ length: n }, noise);
+    for (let p = 0; p < bright; p++) ex = ex.map((v, i) => (ex[(i + n - 1) % n] + 2 * v + ex[(i + 1) % n]) / 4);
+    const mean = ex.reduce((a, v) => a + v, 0) / n, top = ex.reduce((a, v) => Math.max(a, Math.abs(v - mean)), 0) || 1;
+    for (let i = 0; i < len; i++) {
+      if (i < n) y[i] = (ex[i] - mean) / top * 0.7;
+      else y[i] = 0.996 * 0.5 * ((1 - fr) * (y[i - di] + y[i - di - 1]) + fr * (y[i - di - 1] + y[i - di - 2]));
+      put(at, i, y[i] * amp * Math.min(1, i / 30, (len - i) / 900));
+    }
+  }
+  function bass(at, f, dur, amp) {
+    const len = Math.round(dur * MUSIC_RATE);
+    for (let i = 0; i < len; i++) { const t = i / MUSIC_RATE; put(at, i, amp * Math.sin(2 * Math.PI * f * t) * Math.min(1, t / 0.06, (len - i) / (MUSIC_RATE * 0.25)) * Math.exp(-t * 0.5)); }
+  }
+  function dum(at, amp) { let ph = 0; for (let i = 0; i < MUSIC_RATE * 0.3; i++) { const t = i / MUSIC_RATE; ph += 2 * Math.PI * (70 + 80 * Math.exp(-t * 30)) / MUSIC_RATE; put(at, i, amp * Math.sin(ph) * Math.exp(-t * 14) * Math.min(1, i / 40)); } }
+  function tek(at, amp) { let prev = 0; for (let i = 0; i < MUSIC_RATE * 0.09; i++) { const x = noise(); put(at, i, amp * (x - prev) * 0.5 * Math.exp(-i / MUSIC_RATE * 55)); prev = x; } }
+
+  let bar = 0;
+  for (const [tune, harm, drums, trem, level] of sections) {
+    tune.forEach((line, k) => {
+      const t0 = bar * 8 * step, chord = CHORDS[harm[k]].map(NOTE), sec = step / MUSIC_RATE;
+      let pos = 0;
+      for (const token of line.split(' ')) {
+        const [n, l] = token.split(':'), len = +l;
+        if (n !== '-') {
+          const f = NOTE(n), at = t0 + pos * step;
+          if (trem && len >= 4) for (let j = 0; j < len * 2; j++) pluck(at + j * step / 2, f, sec * 1.2, 0.3 * level * (j % 2 ? 0.7 : 1), 3);
+          else pluck(at, f, Math.max(1.1, sec * len + 0.5), 0.55 * level, 4);
+        }
+        pos += len;
+      }
+      bass(t0, chord[0], sec * 4.2, 0.2 * level); bass(t0 + 4 * step, chord[0], sec * 4.2, 0.14 * level);
+      [[2, 1], [3, 2], [6, 2], [7, 1]].forEach(([p, c]) => pluck(t0 + p * step, chord[c], 0.9, 0.16 * level, 7));
+      if (drums) { dum(t0, 0.22); tek(t0 + step, 0.1); tek(t0 + 3 * step, 0.1); dum(t0 + 4 * step, 0.18); tek(t0 + 6 * step, 0.12); }
+      bar++;
+    });
+  }
+  /* uğultuyu süz (döngü başı temiz olsun diye son saniyeyle ısıtılır), sivri tepeleri yumuşat */
+  const k = Math.exp(-2 * Math.PI * 40 / MUSIC_RATE), clean = new Float32Array(N);
+  let px = out[N - MUSIC_RATE - 1], py = 0, peak = 0;
+  for (let i = -MUSIC_RATE; i < N; i++) { const x = out[(i + N) % N]; py = k * (py + x - px); px = x; if (i >= 0) { clean[i] = py; peak = Math.max(peak, Math.abs(py)); } }
+  for (let i = 0; i < N; i++) clean[i] = 0.9 * Math.tanh(clean[i] / peak * 1.5) / Math.tanh(1.5);
+  return clean;
+}
+
+/* çalar: tarayıcılar sesi ancak kullanıcı bir yere dokunduktan sonra başlatır */
+const Music = (() => {
+  let ctx = null, gain = null, src = null, data = null;
+  const prepare = () => data || (data = composeMusic());
+  return {
+    prepare,
+    get playing() { return !!src; },
+    sync(on, vol) {
+      try {
+        if (!on) { if (src) { src.stop(); src.disconnect(); src = null; } return; }
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          gain = ctx.createGain(); gain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended' && !document.hidden) ctx.resume();
+        gain.gain.value = vol * vol * 0.8;
+        if (src) return;
+        prepare(); const buf = ctx.createBuffer(1, data.length, MUSIC_RATE); buf.getChannelData(0).set(data);
+        src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(gain); src.start();
+      } catch (e) {}
+    },
+    hidden(h) { if (ctx) { if (h) ctx.suspend(); else if (src) ctx.resume(); } }
+  };
+})();
+
+/* Harita: il sınırları turkey-map-react paketinden alınıp bölgelere birleştirildi.
+
+MIT License
+
+Copyright (c) 2020 Erdi Gökçe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const MAP_W = 1000, MAP_H = 440;
+const MAP = {"mar":{"d":"M15 166.8L16 168.2L23.5 167.9L43.6 163.9L59.9 165.4L60.5 167.7L58.3 171.8L55.6 172.8L51 178.2L41.6 183.5L45.9 185.3L47.7 189.1L64.4 179.7L71 179.2L79.2 180.9L83.9 179.4L94.3 184.2L101.2 185.9L108.1 185.8L111.3 194.7L120.7 204.9L145.8 201L144.9 194.3L153.5 191.3L157.8 188.3L164.3 172L172.1 174.2L175.8 173.6L180.3 166.5L187.4 160.4L189.4 154.7L198.6 157.3L206.5 157.1L206.6 168.8L219.3 172.7L218.3 167.4L221.1 162.9L231.2 161L240 154.4L245 146.2L252.1 142.2L250.6 135.7L247.3 132L250.4 129.1L250.2 125.4L251.9 122L256 119.3L266.3 118.2L269.2 106L268.4 103.3L266 102L266.3 96.6L267.8 93L272.9 87.5L273.9 83.3L243.3 73.8L240.3 71.5L234.2 74.6L219.1 75.5L187 66.2L181.5 67.4L178.4 73.8L177 74.2L176.8 69.8L179.2 64.4L162.6 58L144.6 47.6L134.3 39.7L132.1 39.9L133.6 36.9L126.7 19L127.2 16.6L130.5 13.4L129.6 10.9L117.7 10.1L105.5 11.8L99.1 7L96.2 1.9L89.6 0L82 0.3L76.9 5L60.6 5.7L57.5 7.7L55.5 13.3L46.4 14L44.6 17.3L46.6 20.7L55.9 27.9L56.4 45.9L40.5 52L39.7 71.1L24 85.1L23.2 88.4L23.8 91.2L26.4 92.6L45.7 94.3L57.1 91.2L60.8 93.6L61.5 97.4L58.6 100.4L44.9 104.6L31.3 111.6L29.7 114.1L30.9 118.6L25.2 129L31.5 126.2L34.5 120.4L47.4 112.6L54.5 105.1L65.6 98.9L68.4 99.6L81.7 93.9L92.5 83.7L96.1 76.7L103.1 73.8L111.5 73.3L119.1 76.9L120.9 76.1L122.8 71.9L134.9 71.4L152.6 77.3L155.6 79.8L161.4 80.3L168.8 79.7L171.3 76.1L175.4 76.1L175.7 80.3L187.8 91.8L191.4 92.3L191.6 95.9L208.6 97.1L219.4 99L220.8 100.7L219 102L199.7 103.9L197.8 101.3L187.7 103.5L174.7 104L161.9 109L165.8 113.7L168.6 114.6L171.9 113.3L178.8 117.7L178.3 119.5L169.9 122.7L161.1 120.4L151.7 121.4L129.5 116.9L127.3 118.9L113.5 117.7L107.5 120.8L98.2 120.2L93.8 122L84.8 114.8L83.6 109.7L75 109.5L67.7 112.4L56.6 110.4L43.1 120.7L38.2 122.3L36.7 126.8L34.6 128L32.2 132.5L23.8 135.3L19.8 158.1ZM112.8 115.5L121 111.5L113.3 108.3L105.7 107.3L108.3 113ZM0 120.8L2.7 123.5L11.8 122.9L13.5 118L6.3 118Z","at":[130.8,156.6],"r":37,"box":[15.0,0.0,273.9,204.9]},"ege":{"d":"M16.7 248.3L19.3 251.2L26.2 254.4L29.8 259.6L32.7 259.1L35.6 255.1L41 255.3L46.5 265.7L54.9 267.2L66.4 274.8L67.9 281L65.4 282.7L64.8 290L60.6 292.3L52.1 293.6L60 298L60.9 315.3L64.1 315.2L70.4 310.9L71.7 313.4L69.6 317.5L79.1 322.9L79.8 324.6L76.4 331.7L72.6 334.9L66.5 331.9L61.1 334L59.8 336.7L61 341.3L65.4 337.7L75.9 340.7L116.6 341.7L116.2 343.2L108.9 347.3L101.6 348.6L100.8 356.9L81 356L69.2 357.7L66.6 361.2L78.3 361.6L83.4 357.4L101.4 358.5L102.5 359.6L101.8 362.1L97.9 364L101.3 364.7L102.5 367.1L100.6 369.1L96.6 369.7L99 370.9L102.2 369.6L111.9 360.8L111 357.8L112.1 353.8L119.2 357.3L122.5 353.5L124.9 357.4L130.4 358.2L132.3 363.7L140.8 367.9L142.7 372.9L144 367.2L147.7 364.5L156.8 368.6L156.9 371L153.5 375.5L157.7 378.2L157.4 388.4L163.1 393.1L165.3 391.2L167.4 385.2L176.4 379.9L183.4 373.1L191.9 356.9L190.6 353.4L186.9 351.7L177.1 357.6L173.5 358.1L172.7 356.6L175.1 351.7L170.9 349.1L187.1 322.1L183.1 319L182.8 307.1L193.9 303.5L201.3 298.2L212.5 299.1L220.2 287.8L234.6 275.2L250.5 266.9L265.9 255.3L273 254.2L278 259.8L298 247.5L293.9 242.1L298.7 235.7L301.5 227.6L304.4 225.8L299.9 221.8L299 215.7L288.4 212L281.9 202.7L269 207.4L264.1 207.7L259.6 211.1L245.6 209.6L239.9 204L237.4 204.3L233.6 194.9L235.6 187.3L230 179.7L228.1 174.7L216 173.2L206.3 170.1L205 158.5L195.7 158L190 155.7L188.5 161.3L182.3 166.3L177.1 174.2L173.2 175.2L165.4 174.6L158.7 189.4L154.5 192.3L146 194.6L147.3 201.6L146.4 202.8L131.1 204.1L124.6 206.1L119.3 205.7L110.3 195.7L107.5 187.3L92.3 184.9L84.5 180.8L80.8 184L73.1 180.8L66.7 180.4L56.8 185.2L48.8 190.9L52.9 195.4L53.9 198.5L50.5 201.7L49.4 205.1L51.8 207.8L59.3 209.7L61.8 212.7L53.8 216.7L52.8 221.3L45 221.4L44.3 226.6L52.2 238.8L63.5 240.6L64.5 242.4L59.9 244.8L46.2 245.7L42.6 245.6L41.5 243.4L38.9 242.6L35.8 245.2L33.4 239.5L36.1 234.8L30.4 225.7L26.3 223.8L23.4 226L23.6 229.4L25.8 235.1L29.6 238.4L29.9 240.8L24.9 246L21.3 247.4L19.2 246.1Z","at":[143.7,313.7],"r":39,"box":[16.7,155.7,304.4,393.1]},"dog":{"d":"M595.7 261.7L603.3 263.4L618.7 271.9L621.9 277.6L622.6 282L621.3 285.7L616.7 291L615.8 294.8L619.7 298.5L628.2 299.3L637.6 296.9L643.6 293.1L640.4 288.6L640.3 285.9L652.4 279.3L659.6 280.3L672.7 286.1L679.3 290.8L691.5 282.4L696.7 270.4L704.9 268.4L716.5 271.6L732.2 264.3L735 258.4L749.7 258L754.2 256L757.6 257.5L764.3 248.9L779.2 249.1L788.7 246.9L801 237L808 240.1L813.8 252.2L819.6 247.3L826.1 250L830 265.5L834.3 270.2L846.5 274.1L853.5 270.7L858.3 270.6L882.9 288.4L886.3 287.7L888.3 284.1L895.7 286.6L899.5 295.7L910 295.1L920.1 298.1L929.5 296.8L927.9 302.8L922.6 308.8L922.4 313.9L920.6 317.3L924.2 323.3L928.9 326.7L936.2 328.2L949.6 328.1L953.3 326.7L957.9 321.2L966.2 321.3L969.8 323L973.2 327.4L973.5 330.5L970 333.6L974.2 342.4L989.2 328.7L997.8 326.1L1000 320.5L987.2 308.3L985.7 297L986.9 291.8L983 289.4L977.1 289.8L974.7 285L966.1 281.9L967 274.5L972.1 264.2L973 256.7L975.6 253.8L975.9 251L973.7 249.6L969.1 249.6L967.2 247.6L965.5 235.5L962.9 228.6L963.2 220.5L959 215.5L956.1 209.1L957.5 204.9L957.1 200.8L951.4 194.6L948.6 187.8L945.4 185.4L949.2 181.6L961.5 180.7L964.7 179L968.2 157.6L974.5 154.7L983.1 160L967.5 144.6L959.4 139.9L954.9 139L936.1 141.3L921.4 135.9L924.1 131.5L919.4 123.3L918.5 116.4L916.1 112.4L921.6 103.6L923.6 95.6L918.7 82.4L915.8 79.6L908.6 76.6L905.4 72.5L907 69.3L905.8 66.8L902.9 65.7L895.5 66.6L891.9 59.4L876.6 48.1L873.5 48.6L872.4 43.3L869.4 41.8L862.3 43L858.8 50.4L863.1 59.3L863.4 62.6L854.1 77.9L849.9 88.8L832.3 87.9L830.1 90.1L828.4 102.1L826.2 105.5L823.3 107.5L813.7 107.2L804.4 114.6L802.2 113L800.9 103.3L791.6 98.1L788.9 102.6L779 107L775.3 112.3L767.3 117.9L762.8 123.5L762.2 125.6L763.6 130.3L761 133.4L763.3 137.1L769.1 139.3L772.6 137.8L773.6 139.9L769.6 146L761.3 152.8L752.6 155.4L750.4 153.5L746.5 152.8L732.9 154.1L729.1 156.2L723.5 162.5L716.1 166.1L704.8 164.9L685.9 156.5L673.8 154.3L670.8 159.3L662.4 161.3L653.9 160.5L652.6 163.3L657.3 168.3L651.5 181.8L651.2 190.6L655.3 197.6L653.3 202.7L653.4 216.4L648.9 216.6L641.9 219.7L624.2 221.6L622.6 226.6L620.6 227.9L614 225.3L609.5 225.7L609.3 231.8L611.5 241.4L605.1 247.7Z","at":[821.9,156.2],"r":45,"box":[595.7,41.8,1000.0,342.4]},"kar":{"d":"M250.4 132L254.1 140.6L261.5 142.6L274.5 138.3L277.5 130.7L279.7 129.1L287.3 132.3L294.8 131.3L300.5 135.4L317.3 133.2L343.4 119.1L344.4 117.4L342.5 113.4L352.2 109.8L353 101.9L359.5 99L366 91.3L372.1 92.3L375.5 91.1L378.5 85.4L390.7 87.6L394.1 93L399.8 88.3L415.9 87.9L417 89.1L415.1 102.2L424.5 102.3L432.3 113.7L432 119.8L433.6 121.9L434.5 131.8L430.6 137.9L423.3 141.7L427.6 146.1L431.9 157.3L436.3 162.1L446 158.8L456.2 161.2L471 157.6L473.1 157.9L474.2 160.2L480.5 159L483.9 156.2L486.1 144.4L495.8 142.3L497.5 143.7L501.2 142.9L502.8 147.5L508.8 153.7L526 153.8L528.2 160.4L529.9 161.6L559.7 161L561.4 159.5L564.1 149L568 145L578.5 145.1L585.7 142.8L593.2 146.3L602.9 147.4L604.8 142.5L610.8 136.7L612 132.8L617.7 135.5L620.3 131.8L627.5 133.4L631 126.3L639.4 122.3L643 134.5L643 143.8L678.2 154.3L682.2 152.1L703.8 163.2L714.3 164L716 165.4L723.4 161.4L723.7 158.4L732.4 153.1L744.1 151.7L757.1 153.1L761.4 151.4L772.8 139.6L768.7 140.4L760.8 136.6L759.9 132.4L762.8 129.7L761.2 127L762 118.9L773 112.5L778 105.9L787.2 102.1L791.9 96L802.1 102.6L803.9 113.4L813.6 105.8L824 105.6L827.4 101.2L829.5 88.1L834 86.2L848.8 87L862 60.5L857.9 54.5L847.1 50.5L830.5 50L823.9 54.9L810.4 51.1L803.4 59.2L797.4 63.2L796.9 65.2L793.6 65.9L783.2 73.4L774.8 76.3L764.5 83.9L752.5 87.2L750.8 89.8L743 94.2L725.9 92.3L718.5 89.6L713.5 89.8L704.6 84.1L695.7 87.7L690.8 86.3L688.9 88.3L677.7 89.6L657.6 97.6L636.4 96.9L635.3 95.3L622.7 91.8L617.9 85.2L615 85.5L609.8 91L607.6 91.6L593.4 84.3L588 84.4L582.1 81.3L577.7 73.9L567.5 69.6L561.9 68.3L556.3 76.1L548.5 76.1L537.3 64.9L534.6 52.5L530 47L526.5 45.5L503.7 52.6L501.8 49.6L493.5 45.7L488.8 41.2L484.3 32.7L483.5 25.8L479.1 20.9L478 20.6L471 28L463.6 30L451.7 28.7L440.8 30.3L437.6 28.5L396.9 23.9L375 32.2L368.6 33.3L366.5 35.7L363.4 34.6L358.2 35.8L344.6 41.5L332.7 50.2L332 52L325.2 53.4L299 66.9L295.2 75.7L291.3 80.7L275.6 82.6L274.5 87.8L267 98L266.8 100.7L269.5 102.6L270.5 105.8L270.2 110.1L267.9 110.8L267.2 118.7L253.9 121.8L252 124.4Z","at":[513.2,107.3],"r":38,"box":[250.4,20.6,862.0,165.4]},"gun":{"d":"M563.7 371.6L567.5 370.7L572.5 374.3L583.3 377.4L585.3 378.9L587.3 384.4L596.3 383.2L607.9 384.5L613.3 379L627.3 375.7L643.9 367L649.4 366L663.4 368.1L677.5 378.6L703.3 379.7L714.7 377.9L733 373.2L745.7 368.2L748.4 365.7L754.1 364.1L755.5 361.2L759.8 360.2L766.5 354.7L784.8 346.9L792.1 345.9L811.2 347.4L825.3 346.5L833 342.7L836.5 343.3L849 339.4L861.7 330.9L868.2 333.2L869.6 339.4L872.3 340.8L881 337.7L889 325.7L893 322.6L900.6 325.1L909.8 321.8L920.4 324L921 322.1L919.2 316.5L921.1 309L927.9 300.4L926.8 299.2L918 299.3L907.7 296L899 298L894.7 287.6L891.2 287.1L883.1 290.6L876.7 284.8L856.9 271.5L846.2 275.3L829.1 270.8L825.5 252L823 250L819.9 249.8L812.1 254.1L807 241.2L801.9 239.4L789.4 247.9L779.8 250.3L765.1 250.1L762 253.1L759.7 258.3L734.7 259.9L733.1 265.4L717.9 272.3L702.2 270.3L697.1 273.6L695.3 277.4L695.8 280.2L691.6 284.5L680.3 291.5L654.6 279.8L640.5 286.7L644.2 293L641 296.7L629.2 300.1L616.9 299.7L615.4 303.9L609.7 309.5L606.5 317.6L617.2 326.1L614.7 332.3L611 335.6L599.5 340.2L586.7 349.8L583.8 348.4L579.3 340.8L577.4 339.7L573.3 344.6L562 351.9L556.3 359.7L556.1 366.6Z","at":[749.3,310.5],"r":47,"box":[556.1,239.4,927.9,384.5]},"akd":{"d":"M164.7 395.1L168.1 398.6L180.4 402.3L186.5 405.9L195.3 404.8L215.5 397.1L223.2 399.2L226.5 403L229.3 399.8L230.3 391L234.5 382.3L237.1 365.8L239.4 362.7L243.7 360.6L247.5 362.7L264.8 364.5L276.9 367.4L314.2 387.6L318.4 391.5L328.8 408.1L332.4 411.7L340 417.2L344.3 417.2L344.8 419.9L353.3 422.8L359.6 420.2L372.8 417.6L394.4 416.1L405 413.5L413.2 406.4L419.6 408.3L423.5 406L426.4 398.8L434.4 389.3L451.9 375.9L457.7 373.5L466.3 374.7L494.4 391L498.9 388.5L508.8 387.6L511.6 378L520.3 374L528.5 364.8L535.2 368.4L538.8 372.7L540.7 378.8L540.5 386.9L539.1 389.2L524.9 399.9L518.3 408.7L527.7 426.1L527.6 429.4L525.4 432.6L529.5 432.4L530.5 434.9L535.2 437.1L537.6 440L539.7 431.9L548.8 427.3L550.6 415.4L555.6 413.1L564.7 411.9L565.8 410.2L561.1 403L559.3 397.5L560.2 384.9L564.8 373.7L557.5 369.8L552.3 363.5L559.7 352.2L566.5 345.8L572.6 343.5L576.8 338.8L580.8 340.3L586.1 349.6L598.5 339.2L612.7 332.4L614.7 328.5L613.9 325L604.9 318.2L608.8 308.5L615.9 302.3L615 290.9L621 283.7L621.4 280L618.6 274L615.5 271.1L595.4 262.1L598 255.8L578.5 257.3L568.6 259.5L567.6 266L560.9 268.7L552 282L550.6 281.4L547.5 273.4L542.8 270.4L540.1 270.5L535.1 275L526.4 288.5L509.3 298.3L506.9 312.4L490 310.8L480.7 315.3L470.1 317L469.1 329.4L463.4 336L458.8 334.9L451.7 337.7L447.8 339.9L444.8 345.5L429.9 350.2L412.1 360.6L408.8 361.1L404.4 359.8L398.3 362.7L382.3 365.7L379.2 367.3L375.5 371.9L371.9 370.4L366.4 370.5L365.3 372.9L367.3 378.1L376.9 387.8L377.8 390.3L372 391.1L367.1 396.2L345 400.5L343.6 402.9L340.2 398.9L337.6 377.5L330 365.2L314.3 352.7L301.5 334L290.1 334.9L277.1 328.2L279 321.9L279.1 314.2L285.7 305L280.4 291.7L292.8 287.3L295.2 285L281.2 269.4L277.8 262.2L272.3 255.1L269.3 255.4L250.5 268.6L235.2 276.6L220.9 288.9L216.6 295.8L216.1 299.5L204.2 300.3L184 308.4L184 317.4L188.1 322.6L172.7 348.2L176.2 352.2L174.3 356.4L176.5 356.7L186.6 350.7L192.9 351.2L193.7 355.9L184.4 374.1L177.5 380.9L168.8 386Z","at":[541.1,320.8],"r":35,"box":[164.7,255.1,621.4,440.0]},"ica":{"d":"M219.1 168.2L222.4 172L229.3 173.8L230.9 178.8L236.5 185.8L235.6 193.8L236.9 198.6L245.6 208.3L257.6 210.2L263.4 206.6L282.5 201.4L285 203L288 209.8L301.8 215.2L300.8 220.8L304.8 223.6L305.3 226.3L302.5 228.5L299.6 236.9L294.3 242.9L298.6 245.2L299.3 247.7L282.2 258.7L279.9 262.5L282.6 268.8L296.4 284L295.1 287.6L288.4 290L295.9 301.9L298.3 303.4L301.4 311.2L293.7 314.2L288.2 318.2L286.2 316.2L286.1 310.6L284 310.7L280.4 314.5L279.4 326.7L284.7 331.3L290.4 333.8L301.1 331.6L306.2 337.1L316.3 352.7L330.9 364.1L335.1 370.7L339.9 374.7L338.7 376.5L341.3 399.5L342.3 399.9L366.4 395.2L368.8 393.9L371.3 389.7L376.8 389.5L366.4 379.1L364.3 372.9L365.1 369.6L375.6 370.5L378.6 366L383.9 364L397.4 361.7L403.3 358.6L411.1 359.9L421.6 352.3L443.2 344.8L445.5 342.3L445.2 338.3L466.9 330.5L469.7 316L480.6 314L487.5 309.4L506.3 311.1L507.5 298.1L525.4 287.5L533.6 274.6L538.4 269.9L541.7 268.9L544.9 269.8L548.9 272.9L551.3 277.6L553.4 278.4L559.8 267.9L566.1 265.7L566.4 259.3L569.2 256.3L592.4 254.8L599.8 252.9L610.6 240.3L608 233.8L608.1 225L615.3 224.5L620.9 226.8L624.5 220.9L642.4 218.4L651.3 214.3L651.8 201.2L654.3 197L650 190.8L651 185.9L650 182L652.5 174.6L656.3 168.9L651.9 164.7L652.1 161.2L655.1 158.7L661.3 159.9L669.7 158.3L672.4 154.5L658 148.6L642.5 144.7L641.9 135.2L638.5 124.9L631.5 127.4L628.8 134.1L623.7 134.5L619.9 132.9L619.2 135.8L617.4 136.6L613 134.8L603.3 148.6L592.9 147.5L585.9 144.3L579.8 146.2L568.9 146.1L565 150.2L562.2 160.7L559.7 162.3L533.8 163.4L528.2 165.2L525 154.8L508.5 154.2L499.1 145.1L495.9 144.7L487 145.1L484.2 159.1L474.6 161.3L472.2 159L468.3 159L456.9 162.3L446.4 160.2L434.4 164.2L430.1 156.9L427.3 148.3L421.1 141.6L429.1 137.3L433.4 131.3L431 114.9L425.3 105.3L414 103.2L416.1 88.9L400.6 89.3L394.1 94.4L389.9 88.7L381.6 88L373.4 93.2L366.6 92.5L364.4 96.6L355.2 104.1L354.4 111.5L344.3 113.4L346.1 117.7L345.2 119.3L323.1 132.4L314.5 134.9L300.1 136.4L294.2 133.1L286.5 133.2L281.7 130.5L279.3 130.6L276.7 137.7L274.3 140.2L265.7 143.4L263.7 145.9L256.6 143.3L248.5 145.3L244.7 148.4L241.1 155.3L233.4 161.4L222.6 163.8Z","at":[360.3,310.8],"r":58,"box":[219.1,88.0,672.4,399.9]}};
+
+/* ===== Oyun motoru (arayüzden bağımsız, 2–4 parti) ===== */
+const RIDX = Object.fromEntries(REGIONS.map((r, i) => [r.id, i]));
+const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const EVENT_BY_ID = Object.fromEntries(EVENTS.concat(CONSTITUTION).map(e => [e.id, e]));
+const INST_BY_ID = Object.fromEntries(INSTS.map(i => [i.id, i]));
+const HAND_MAX = 6, INF_MAX = 8, TEN_MAX = 10, COUP_LIMIT = 3, INST_MAX = 4, MAX_PARTIES = 4;
+/* kurum desteği her adımda %25; bir parti darbe için üniversitede %50, orduda %75 desteğe ihtiyaç duyar */
+const STEP = 25, COUP_UNI = 50, COUP_ARMY = 75, COUP_PP = 3, COUP_TENSION = 5;
+const LANDSLIDE = { 2: 30, 3: 28, 4: 26 };            /* mutlak iktidar sandalye eşiği */
+const strongOpp = n => Math.round(32 / n);             /* güçlü muhalefet eşiği: 16, 11, 8 */
+
+function rnd(G) {
+  G.rs = (G.rs + 0x6D2B79F5) >>> 0;
+  let t = G.rs;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function shuffle(G, a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(G) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function fullDeck() { const d = []; CARDS.forEach(c => { for (let i = 0; i < c.n; i++) d.push(c.id); }); return d; }
+function players(G) { return G.names.map((_, i) => i); }
+const zeros = n => Array(n).fill(0);
+const grid = n => Array.from({ length: n }, () => zeros(REGIONS.length));
+
+function newGame(opt) {
+  const n = opt.names.length;
+  const G = {
+    ver: 2, rs: (opt.seed >>> 0) || 1, mode: opt.mode || 'tam', names: opt.names.slice(),
+    teams: (opt.teams || [0, 1, 2, 3].slice(0, n)).slice(), level: opt.level || 'orta', bots: (opt.bots || Array(n).fill(false)).slice(),
+    last: opt.mode === 'kisa' ? 4 : 8, period: 0, round: 0, turnIdx: 0, order: [], first: 0,
+    inf: grid(n).map(a => a.map(() => 1)), org: grid(n), bonus: grid(n),
+    inst: Object.fromEntries(INSTS.map(i => [i.id, { p: null, v: 0 }])),
+    tension: 2, gov: [], prestige: zeros(n), hands: Array.from({ length: n }, () => []), deck: [], discard: [], events: {},
+    queue: [], phase: 'notice', next: 'handoff', ap: 0, turn: {}, coups: 0, sys: 'cogunluk',
+    log: [], elections: [], winner: null, over: false, endReason: ''
+  };
+  G.first = Math.floor(rnd(G) * n);
+  G.deck = shuffle(G, fullDeck());
+  for (let p = 1; p <= 8; p++) G.events[p] = shuffle(G, EVENTS.filter(e => e.p === p).map(e => e.id));
+  players(G).forEach(p => draw(G, p, 2 + (p - G.first + n) % n));   /* sonraki başlayanlara telafi kartı */
+  startPeriod(G);
+  return G;
+}
+
+/* 1. sürüm (yalnız iki parti) kayıtlarını dönüştürür */
+function migrate(G) {
+  if (G.ver !== 1) return addNewCards(G);
+  for (const k in G.inst) { const v = G.inst[k]; G.inst[k] = { p: v < 0 ? 0 : v > 0 ? 1 : null, v: Math.abs(v) }; }
+  G.gov = G.gov == null ? [] : [G.gov];
+  G.bots = [false, false];
+  G.elections.forEach(e => { e.gov = e.winner == null ? [] : [e.winner]; e.done = true; e.minority = e.coalition; });
+  G.queue.forEach(q => { if (q.type === 'coup') return; if (q.chooser === undefined) q.chooser = null; });
+  G.ver = 2;
+  G.seq = 0; G.log.forEach(l => l.n = ++G.seq);
+  return addNewCards(G);
+}
+
+/* eski kayıtlara sonradan eklenen kartları karıştırır (olaylarda yalnız henüz başlamamış dönemlere) */
+function addNewCards(G) {
+  const have = new Set([].concat(G.deck, G.discard, ...G.hands));
+  const insert = (list, x) => list.splice(Math.floor(rnd(G) * (list.length + 1)), 0, x);
+  CARDS.forEach(c => { if (!have.has(c.id)) for (let i = 0; i < c.n; i++) insert(G.deck, c.id); });
+  for (let p = G.period + 1; p <= 8; p++) EVENTS.forEach(e => { if (e.p === p && G.events[p] && !G.events[p].includes(e.id)) insert(G.events[p], e.id); });
+  return G;
+}
+
+/* ---- yardımcılar ---- */
+function ctrl(G, id) { const s = G.inst[id]; return s.v >= 2 ? s.p : null; }
+function ctrlCount(G, p) { return INSTS.filter(i => ctrl(G, i.id) === p).length; }
+function isGov(G, p) { return G.gov.includes(p); }
+function pm(G) { return G.gov.length ? G.gov[0] : null; }
+function rivals(G, p) { return players(G).filter(o => o !== p); }
+function lastSeats(G, p) { const e = G.elections[G.elections.length - 1]; return e ? e.total[p] : 0; }
+function strongest(G, list) {
+  return list.slice().sort((a, b) => lastSeats(G, b) - lastSeats(G, a) || G.prestige[b] - G.prestige[a] || a - b)[0];
+}
+function mainOpp(G) { return G.gov.length ? strongest(G, players(G).filter(p => !isGov(G, p))) : null; }
+function bestRival(G, p) { return rivals(G, p).sort((a, b) => G.prestige[b] - G.prestige[a] || lastSeats(G, b) - lastSeats(G, a) || a - b)[0]; }
+function extreme(G, dir) {
+  const best = Math[dir](...G.prestige), l = players(G).filter(p => G.prestige[p] === best);
+  return l.length === 1 ? l[0] : null;
+}
+function current(G) { return G.order[G.turnIdx]; }
+function pname(G, p) { return G.names[p]; }
+function team(G, p) { return TEAMS[G.teams[p]]; }
+function periodLabel(G) { return PERIODS[G.period - 1].year + ' seçimine doğru'; }
+function addLog(G, t) { G.seq = (G.seq || 0) + 1; G.log.push({ n: G.seq, y: PERIODS[Math.max(0, G.period - 1)].year, t }); if (G.log.length > 400) G.log.shift(); }
+
+function draw(G, p, n) {
+  const got = [];
+  for (let i = 0; i < n; i++) {
+    if (G.hands[p].length >= HAND_MAX) break;
+    if (!G.deck.length) { G.deck = shuffle(G, G.discard); G.discard = []; }
+    if (!G.deck.length) break;
+    const c = G.deck.pop(); G.hands[p].push(c); got.push(c);
+  }
+  return got;
+}
+
+/* kurumda p yönünde bir adım: rakibinse önce onu geriletir */
+function lobby(G, id, p) {
+  const s = G.inst[id];
+  if (s.p === null || s.p === p) { if (s.v >= INST_MAX) return false; s.p = p; s.v++; }
+  else { s.v--; if (!s.v) s.p = null; }
+  return true;
+}
+function cool(G, id) { const s = G.inst[id]; if (!s.v) return false; s.v--; if (!s.v) s.p = null; return true; }
+
+/* rakip hamlelerinde bir bölgede korunan asgari nüfuz */
+function floorOf(G, p, r) { return (G.org[p][r] || ctrl(G, 'yargi') === p) ? 1 : 0; }
+
+function changeInf(G, p, r, n, hostile) {
+  const before = G.inf[p][r];
+  let after = Math.max(0, Math.min(INF_MAX, before + n));
+  if (hostile && n < 0) after = Math.max(after, Math.min(before, floorOf(G, p, r)));
+  G.inf[p][r] = after;
+  return after - before;
+}
+
+/* ---- gerilim ve darbe ---- */
+function addTension(G, n, actor) {
+  if (G.over || !n) return;
+  G.tension = Math.max(0, Math.min(TEN_MAX, G.tension + n));
+  if (G.tension >= TEN_MAX) coup(G, actor);
+}
+
+function coup(G, actor) {
+  const lines = [];
+  const resp = actor != null ? actor : pm(G);
+  const army = ctrl(G, 'ordu');
+  if (resp != null) {
+    const pen = actor != null ? 3 : 2;
+    G.prestige[resp] -= pen;
+    lines.push(`${pname(G, resp)} gerilimden sorumlu tutuldu: prestij −${pen}.`);
+  }
+  for (const p of players(G)) {
+    if (army === p) { lines.push(`${pname(G, p)} Ordu’da etkili olduğu için nüfuz kaybetmedi.`); continue; }
+    const rank = G.gov.indexOf(p), count = rank === 0 ? 3 : 2, n = rank >= 0 ? 2 : 1;
+    const top = strongRegions(G, p).slice(0, count);
+    top.forEach(r => changeInf(G, p, r, -n, false));
+    lines.push(`${pname(G, p)}: ${top.map(r => REGIONS[r].name).join(', ')} bölgelerinde −${n} nüfuz.`);
+  }
+  INSTS.forEach(i => cool(G, i.id));
+  lines.push('Bütün kurumlarda destek %25 azaldı.');
+  if (G.gov.length) lines.push('Hükümet düştü: seçime kadar ara rejim.');
+  G.gov = []; G.tension = 3; G.coups++;
+  if (G.sys !== 'nispi') { G.sys = 'nispi'; lines.push('Yeni anayasa: seçimler artık nispi temsil ile yapılacak.'); }
+  addLog(G, `DARBE (${G.coups}. müdahale).`);
+  G.queue.push({ type: 'coup', n: G.coups, lines });
+  if (G.coups >= COUP_LIMIT) {
+    lines.push('Üçüncü müdahale: demokrasi askıya alındı, oyun sona erdi.');
+    finishGame(G, 'Üçüncü askerî müdahale oyunu bitirdi.');
+  }
+}
+/* oyuncunun yaptığı darbe: hükümeti devralır, ordu desteğini harcar */
+function playerCoup(G, p) {
+  const lines = [], old = G.gov.slice();
+  if (old.length) lines.push(`${old.map(o => pname(G, o)).join(' + ')} hükümeti devrildi.`);
+  G.gov = [p];
+  G.prestige[p] += COUP_PP;
+  lines.push(`${pname(G, p)} hükümeti tek başına devraldı: prestij +${COUP_PP}.`);
+  /* bedel: darbeyi yapanın nüfuzu her bölgede yarıya iner (küsurat aşağı yuvarlanır) */
+  let lost = 0;
+  for (let r = 0; r < REGIONS.length; r++) lost -= changeInf(G, p, r, Math.floor(G.inf[p][r] / 2) - G.inf[p][r], false);
+  lines.push(`Halk darbeye tepki gösterdi: ${pname(G, p)} her bölgede nüfuzunun yarısını yitirdi (toplam −${lost}).`);
+  for (const o of rivals(G, p)) {
+    const n = old.includes(o) ? 2 : 1, top = strongRegions(G, o).slice(0, 2);
+    top.forEach(r => changeInf(G, o, r, -n, false));
+    lines.push(`${pname(G, o)}: ${top.map(r => REGIONS[r].name).join(', ')} bölgelerinde −${n} nüfuz.`);
+  }
+  G.inst.ordu = { p: null, v: 0 };
+  lines.push('Ordu kışlasına döndü: ordu yeniden tarafsız.');
+  G.tension = COUP_TENSION; G.coups++;
+  lines.push(`Gerilim ${COUP_TENSION} oldu.`);
+  if (G.sys !== 'nispi') { G.sys = 'nispi'; lines.push('Yeni anayasa: seçimler artık nispi temsil ile yapılacak.'); }
+  addLog(G, `DARBE: ${pname(G, p)} yönetime el koydu (${G.coups}. müdahale).`);
+  G.queue.push({ type: 'coup', n: G.coups, by: p, lines });
+  if (G.coups >= COUP_LIMIT) {
+    lines.push('Üçüncü müdahale: demokrasi askıya alındı, oyun sona erdi.');
+    finishGame(G, 'Üçüncü askerî müdahale oyunu bitirdi.');
+  }
+}
+function strongRegions(G, p) {
+  return REGIONS.map((_, r) => r).sort((a, b) => G.inf[p][b] - G.inf[p][a] || REGIONS[b].seats - REGIONS[a].seats);
+}
+
+/* ---- etkiler ---- */
+function whoList(G, who, self, victim) {
+  const one = x => x == null ? [] : [x];
+  if (typeof who === 'number') return [who];
+  if (who === 'both') return players(G);
+  if (who === 'self') return one(self);
+  if (who === 'other') return victim != null ? [victim] : self == null ? [] : [bestRival(G, self)];
+  if (who === 'gov') return one(pm(G));
+  if (who === 'opp') return one(mainOpp(G));
+  if (who === 'lead') return one(extreme(G, 'max'));
+  if (who === 'trail') return one(extreme(G, 'min'));
+  return [];
+}
+function regionList(G, spec, targets) {
+  if (Array.isArray(spec)) return spec.map(id => RIDX[id]);
+  if (spec === 'sanayi' || spec === 'kirsal') return REGIONS.map((r, i) => r.grup === spec ? i : -1).filter(i => i >= 0);
+  if (spec === 'all') return REGIONS.map((_, i) => i);
+  if (spec.startsWith('rand')) return shuffle(G, REGIONS.map((_, i) => i)).slice(0, +spec.slice(4));
+  if (spec[0] === 'T') { const v = targets[+spec.slice(1)]; return v == null ? [] : [RIDX[v]]; }
+  return [];
+}
+
+/* ops uygular, yapılanları yazı olarak döndürür. actor: hamleyi yapan (olaylarda null) */
+function applyOps(G, ops, self, targets, actor, victim) {
+  const out = [];
+  for (const op of ops) {
+    if (G.over) break;
+    const [k] = op;
+    if (k === 'inf') {
+      const [, who, spec, n] = op;
+      const rs = regionList(G, spec, targets || []);
+      for (const p of whoList(G, who, self, victim)) {
+        const hit = [];
+        rs.forEach(r => { if (changeInf(G, p, r, n, actor != null && p !== actor) !== 0) hit.push(REGIONS[r].name); });
+        if (hit.length) out.push(`${pname(G, p)}: ${hit.join(', ')} ${n > 0 ? '+' + n : '−' + -n} nüfuz`);
+      }
+    } else if (k === 'inst') {
+      const [, id, who, n] = op;
+      if (who === 'neutral') {
+        let c = false; for (let i = 0; i < n; i++) c = cool(G, id) || c;
+        if (c) out.push(`${INST_BY_ID[id].name} tarafsızlığa yaklaştı`);
+      } else {
+        for (const p of whoList(G, who, self, victim)) {
+          let c = false; for (let i = 0; i < n; i++) c = lobby(G, id, p) || c;
+          if (c) out.push(`${INST_BY_ID[id].name} %${n * STEP} ${pname(G, p)} yönünde`);
+        }
+      }
+    } else if (k === 'ten') {
+      out.push(`Gerilim ${op[1] > 0 ? '+' + op[1] : '−' + -op[1]}`);
+      addTension(G, op[1], actor);
+    } else if (k === 'card') {
+      for (const p of whoList(G, op[1], self)) { const g = draw(G, p, op[2]); if (g.length) out.push(`${pname(G, p)} ${g.length} kart çekti`); }
+    } else if (k === 'pp') {
+      for (const p of whoList(G, op[1], self)) { G.prestige[p] += op[2]; out.push(`${pname(G, p)} prestij ${op[2] > 0 ? '+' + op[2] : '−' + -op[2]}`); }
+    } else if (k === 'nogov') {
+      if (G.gov.length) { out.push(`${G.gov.map(p => pname(G, p)).join(' + ')} hükümeti düştü`); G.gov = []; }
+    } else if (k === 'sys') {
+      G.sys = 'nispi'; out.push('Seçim sistemi: nispi temsil');
+    } else if (k === 'org') {
+      const r = RIDX[targets[0]]; if (r != null) { G.org[self][r] = 1; out.push(`${REGIONS[r].name} teşkilatı kuruldu`); }
+    } else if (k === 'bonus') {
+      const v = targets[+op[1].slice(1)], m = op[2] || 1; if (v != null) { G.bonus[self][RIDX[v]] += m; out.push(`${REGIONS[RIDX[v]].name}: seçimde +${m} güç`); }
+    }
+  }
+  return out;
+}
+
+/* olay kartının etkisini okunur yazıya çevirir */
+function describeOps(G, ops) {
+  const W = { gov: 'Başbakan’ın partisi', opp: 'Ana muhalefet', both: 'Herkes', lead: 'Prestijde önde olan', trail: 'Prestijde geride olan', self: 'Sen', other: 'En güçlü rakibin' };
+  const TO = { gov: 'Başbakan’ın partisi yönünde', opp: 'ana muhalefet yönünde', lead: 'prestijde önde olan yönünde', trail: 'prestijde geride olan yönünde', self: 'sana', other: 'en güçlü rakibine' };
+  const sign = n => n > 0 ? '+' + n : '−' + -n;
+  const regs = s => Array.isArray(s) ? s.map(id => REGIONS[RIDX[id]].name).join(' ve ')
+    : ({ sanayi: 'sanayi bölgelerinde', kirsal: 'kırsal bölgelerde', all: 'her bölgede', rand1: 'rastgele 1 bölgede', rand2: 'rastgele 2 bölgede', rand3: 'rastgele 3 bölgede' })[s];
+  return ops.map(op => {
+    if (op[0] === 'inf') return `${W[op[1]]}: ${regs(op[2])} ${sign(op[3])} nüfuz`;
+    if (op[0] === 'inst') return op[2] === 'neutral' ? `${INST_BY_ID[op[1]].name} desteği %${op[3] * STEP} azalır` : `${INST_BY_ID[op[1]].name} desteği %${op[3] * STEP} (${TO[op[2]]})`;
+    if (op[0] === 'ten') return `Gerilim ${sign(op[1])}`;
+    if (op[0] === 'card') return `${W[op[1]]}: +${op[2]} kart`;
+    if (op[0] === 'pp') return `${W[op[1]]}: prestij ${sign(op[2])}`;
+    if (op[0] === 'nogov') return 'Hükümet düşer';
+    if (op[0] === 'sys') return 'Nispi temsile geçilir';
+    return '';
+  }).filter(Boolean);
+}
+
+/* ---- dönem akışı ---- */
+function startPeriod(G) {
+  G.period++; G.round = 0; G.turnIdx = 0;
+  const n = G.names.length, f = (G.first + G.period - 1) % n;
+  const rot = players(G).map(i => (f + i) % n);
+  G.order = G.gov.concat(rot.filter(p => !isGov(G, p)));
+  addLog(G, `${PERIODS[G.period - 1].span} dönemi başladı.`);
+  pushEvent(G);
+  G.next = 'handoff'; G.phase = 'notice';
+}
+
+function pushEvent(G) {
+  const id = G.events[G.period].shift();
+  const ev = EVENT_BY_ID[id];
+  /* dönemin ilk olayında Başbakan, ikincisinde ana muhalefet seçer; hükümet yoksa sırası gelen ilk parti */
+  const chooser = G.gov.length ? (G.round ? mainOpp(G) : G.gov[0]) : G.order[0];
+  const note = { type: 'event', id, chooser, pending: !!ev.choices, lines: [] };
+  G.queue.push(note);
+  addLog(G, `Olay: ${ev.title} (${ev.year}).`);
+  if (!ev.choices) note.lines = applyOps(G, ev.ops, null, null, null);
+}
+
+function choose(G, i) {
+  const n = G.queue[0];
+  if (!n || n.type !== 'event' || !n.pending) return;
+  const ch = EVENT_BY_ID[n.id].choices[i];
+  n.pending = false; n.picked = i;
+  addLog(G, `${pname(G, n.chooser)}: “${ch.label}”.`);
+  n.lines = applyOps(G, ch.ops, n.chooser, null, null);
+}
+
+function ackNotice(G) {
+  if (G.queue.length && G.queue[0].pending) return;
+  G.queue.shift();
+  if (G.queue.length) return;
+  if (G.over) { G.phase = 'over'; return; }
+  if (G.next === 'afterElection') { postElection(G); return; }
+  G.phase = G.next;
+}
+
+function startTurn(G) {
+  const p = current(G);
+  G.ap = G.bots[p] ? botLevel(G).ap : 3; /* kolay seviyede botun turda 2 hamlesi var */
+  G.turn = { rally: 0, smear: 0, calm: 0, decree: 0, moves: 0 };
+  const n = (isGov(G, p) ? 1 : 2) + (ctrl(G, 'uni') === p ? 1 : 0);
+  G.turn.drawn = draw(G, p, n);
+  G.phase = 'turn'; G.next = 'turn';
+}
+
+function endTurn(G) {
+  if (G.phase !== 'turn') return;
+  (G.seen = G.seen || [])[current(G)] = G.seq || 0;
+  G.turnIdx++;
+  if (G.turnIdx < G.order.length) { G.phase = 'handoff'; G.next = 'handoff'; return; }
+  if (G.round === 0) {
+    G.round = 1; G.turnIdx = 0; G.next = 'handoff'; /* ikinci yarıda sıra ters döner; prestiji düşük olan seçimden önce son sözü söyler */
+    G.order = G.order.slice().reverse().sort((a, b) => G.prestige[b] - G.prestige[a]);
+    pushEvent(G);
+    if (!G.over && G.period === 4 && G.sys !== 'nispi') {
+      const note = { type: 'event', id: 'anayasa', chooser: null, pending: false, lines: [] };
+      G.queue.push(note); note.lines = applyOps(G, CONSTITUTION.ops, null, null, null);
+      addLog(G, '1961 Anayasası kabul edildi.');
+    }
+    G.phase = 'notice';
+  } else {
+    G.next = 'afterElection'; G.phase = 'notice';
+    runElection(G);
+  }
+}
+
+/* ---- seçim ---- */
+function strength(G, p, r) {
+  if (!G.inf[p][r] && !G.org[p][r] && !G.bonus[p][r]) return 0;
+  return G.inf[p][r] + G.org[p][r] + G.bonus[p][r] + (ctrl(G, 'sendika') === p && REGIONS[r].grup === 'sanayi' ? 1 : 0);
+}
+/* son eleman küçük partilerdir; tam eşit güçler eşit sandalye alır */
+function apportion(seats, w) {
+  const last = w.length - 1, tot = w.reduce((a, b) => a + b, 0);
+  if (!tot) return w.map((_, i) => i === last ? seats : 0);
+  const q = w.map(x => seats * x / tot), s = q.map(Math.floor);
+  let left = seats - s.reduce((a, b) => a + b, 0);
+  const rem = i => q[i] - Math.floor(q[i]);
+  const order = q.map((x, i) => i).sort((a, b) => rem(b) - rem(a) || w[b] - w[a]);
+  for (const i of order) {
+    if (!left) break;
+    const tied = w.map((x, j) => j).filter(j => j < last && w[j] === w[i]);
+    if (i < last && tied.length > 1) {
+      if (tied[0] !== i) continue;
+      if (tied.length <= left) { tied.forEach(j => s[j]++); left -= tied.length; }
+    } else { s[i]++; left--; }
+  }
+  s[last] += left;
+  return s;
+}
+/* bölge bazında tahmin: [parti0, parti1, …, küçük partiler] */
+function regionSeats(G, r) {
+  const w = players(G).map(p => strength(G, p, r)), seats = REGIONS[r].seats;
+  if (G.sys === 'cogunluk') {
+    const max = Math.max(...w), out = zeros(w.length + 1);
+    if (max > 0) {
+      const top = players(G).filter(p => w[p] === max), each = Math.floor(seats / top.length);
+      top.forEach(p => out[p] = each);
+    }
+    out[w.length] = seats - out.reduce((a, b) => a + b, 0);
+    return out;
+  }
+  return apportion(seats, w.concat(G.tension >= 6 ? 1.2 : 0.6));
+}
+function projection(G) {
+  const t = zeros(G.names.length + 1);
+  REGIONS.forEach((_, r) => regionSeats(G, r).forEach((v, i) => t[i] += v));
+  return t;
+}
+
+function runElection(G) {
+  const n = G.names.length, year = PERIODS[G.period - 1].year;
+  const rows = REGIONS.map((_, r) => ({ s: players(G).map(p => strength(G, p, r)), seats: regionSeats(G, r) }));
+  const total = zeros(n + 1);
+  rows.forEach(x => x.seats.forEach((v, i) => total[i] += v));
+  const rec = { year, rows, total, gov: [], winner: null, coalition: false, minority: false, gain: zeros(n), lines: [], sys: G.sys, done: false };
+  G.elections.push(rec);
+  addLog(G, `${year} seçimi: ${players(G).map(p => pname(G, p) + ' ' + total[p]).join(', ')}, diğer ${total[n]}.`);
+  const note = { type: 'election', idx: G.elections.length - 1 };
+  G.queue.push(note);
+  G.bonus = grid(n);
+
+  const landslide = players(G).find(p => total[p] >= LANDSLIDE[n] && ctrlCount(G, p) >= 4);
+  const major = players(G).find(p => total[p] >= MAJORITY);
+  let tensionAdd = 0;
+  if (major != null) tensionAdd = formGovernment(G, rec, [major], 'tek');
+  else if (n === 2) {
+    if (total[0] !== total[1]) tensionAdd = formGovernment(G, rec, [total[0] > total[1] ? 0 : 1], 'azinlik2');
+    else tensionAdd = formGovernment(G, rec, G.gov, 'esit');
+  } else startCoalition(G, rec);
+
+  if (landslide != null) {
+    rec.lines.push(`MUTLAK İKTİDAR: ${pname(G, landslide)} ${LANDSLIDE[n]}+ sandalye ve 4+ kuruma sahip!`);
+    G.over = true; G.winner = landslide; G.endReason = `Mutlak iktidar: ${LANDSLIDE[n]}+ sandalye ve en az 4 kurum.`;
+  }
+  if (!G.over) addTension(G, tensionAdd, null);
+}
+
+/* hükümeti kurar, prestiji dağıtır; uygulanacak gerilimi döndürür */
+function formGovernment(G, rec, members, kind) {
+  const n = G.names.length, gain = zeros(n), lines = rec.lines;
+  let tension = 0;
+  G.gov = members.slice(); rec.gov = members.slice(); rec.winner = members.length ? members[0] : null;
+  rec.coalition = kind !== 'tek'; rec.minority = kind === 'azinlik' || kind === 'azinlik2'; rec.done = true;
+  const head = rec.winner;
+  if (kind === 'tek') { gain[head] += 3; lines.push(`${pname(G, head)} tek başına hükümeti kurdu: prestij +3.`); }
+  else if (kind === 'azinlik2') { gain[head] += 2; tension = 1; lines.push(`Kimse ${MAJORITY} sandalyeye ulaşamadı. ${pname(G, head)} küçük partilerle koalisyon kurdu: prestij +2, gerilim +1.`); }
+  else if (kind === 'koalisyon') {
+    members.forEach((p, i) => gain[p] += i ? 1 : 2); tension = 1;
+    lines.push(`Koalisyon: ${members.map(p => pname(G, p)).join(' + ')}. Başbakan prestij +2, ortaklar +1, gerilim +1.`);
+  } else if (kind === 'azinlik') { gain[head] += 1; tension = 2; lines.push(`Koalisyon çıkmadı. ${pname(G, head)} azınlık hükümeti kurdu: prestij +1, gerilim +2.`); }
+  else { players(G).forEach(p => gain[p] += 1); lines.push('Sandalyeler eşit: mevcut durum sürüyor, iki tarafa da prestij +1.'); }
+  if (kind !== 'esit') for (const p of players(G)) if (!members.includes(p) && rec.total[p] >= strongOpp(n)) {
+    gain[p] += 1; lines.push(`${pname(G, p)} güçlü muhalefet (${strongOpp(n)}+ sandalye): prestij +1.`);
+  }
+  for (const p of players(G)) {
+    const b = Math.floor(ctrlCount(G, p) / 2);
+    if (b) { gain[p] += b; lines.push(`${pname(G, p)} kurum desteği: prestij +${b}.`); }
+  }
+  players(G).forEach(p => G.prestige[p] += gain[p]);
+  rec.gain = gain;
+  return tension;
+}
+
+/* ---- koalisyon pazarlığı (3–4 parti) ---- */
+function coalitionOptions(G, rec, f) {
+  const others = rivals(G, f).filter(p => rec.total[p] > 0), sets = [];
+  for (let m = 1; m < (1 << others.length); m++) sets.push(others.filter((_, i) => m & (1 << i)));
+  const sum = s => s.reduce((a, p) => a + rec.total[p], rec.total[f]);
+  return sets.filter(s => sum(s) >= MAJORITY && s.every(x => sum(s.filter(y => y !== x)) < MAJORITY))
+    .sort((a, b) => a.length - b.length || sum(b) - sum(a));
+}
+function startCoalition(G, rec) {
+  G.gov = [];
+  const list = players(G).filter(p => rec.total[p] > 0).sort((a, b) => rec.total[b] - rec.total[a] || G.prestige[a] - G.prestige[b] || a - b);
+  const note = { type: 'coalition', idx: G.elections.length - 1, list, k: -1, stage: 'propose', offer: null, ans: 0, pending: true, history: [] };
+  G.queue.push(note);
+  if (!list.length) { note.stage = 'done'; note.pending = false; rec.done = true; rec.lines.push('Hiçbir parti sandalye alamadı: ara rejim.'); return; }
+  nextFormateur(G, note);
+}
+/* sıradaki hükümet kurma adayına geçer; kalmadıysa azınlık hükümeti */
+function nextFormateur(G, note) {
+  const rec = G.elections[note.idx];
+  note.k++; note.offer = null; note.ans = 0;
+  while (note.k < note.list.length && !coalitionOptions(G, rec, note.list[note.k]).length) note.k++;
+  if (note.k < note.list.length) { note.stage = 'propose'; return; }
+  closeCoalition(G, note, [note.list[0]], 'azinlik');
+}
+function closeCoalition(G, note, members, kind) {
+  const tension = formGovernment(G, G.elections[note.idx], members, kind);
+  note.stage = 'done'; note.pending = false;
+  addLog(G, `${kind === 'koalisyon' ? 'Koalisyon' : 'Azınlık hükümeti'}: ${members.map(p => pname(G, p)).join(' + ')}.`);
+  addTension(G, tension, null);
+}
+/* şu an karar vermesi gereken oyuncu */
+function decider(G) {
+  const n = G.queue[0];
+  if (!n || !n.pending) return null;
+  if (n.type === 'event') return n.chooser;
+  return n.stage === 'propose' ? n.list[n.k] : n.offer[n.ans];
+}
+/* propose: seçenek sırası (−1 = teklif yapma); answer: 1 kabul, 0 ret */
+function coalitionMove(G, v) {
+  const note = G.queue[0];
+  if (!note || note.type !== 'coalition' || !note.pending) return;
+  const rec = G.elections[note.idx], f = note.list[note.k];
+  if (note.stage === 'propose') {
+    const offer = v < 0 ? null : coalitionOptions(G, rec, f)[v];
+    if (!offer) { note.history.push(`${pname(G, f)} hükümet kurmaktan vazgeçti.`); return nextFormateur(G, note); }
+    note.offer = offer; note.ans = 0; note.stage = 'answer';
+    note.history.push(`${pname(G, f)}, ${offer.map(p => pname(G, p)).join(' ve ')} için koalisyon teklif etti.`);
+    return;
+  }
+  const who = note.offer[note.ans];
+  if (!v) { note.history.push(`${pname(G, who)} teklifi reddetti.`); return nextFormateur(G, note); }
+  note.history.push(`${pname(G, who)} kabul etti.`);
+  note.ans++;
+  if (note.ans >= note.offer.length) closeCoalition(G, note, [f].concat(note.offer), 'koalisyon');
+}
+
+function postElection(G) {
+  for (const p of players(G)) for (let r = 0; r < REGIONS.length; r++) if (G.inf[p][r] >= 5) G.inf[p][r]--;
+  G.gov.forEach((g, i) => strongRegions(G, g).slice(0, i ? 1 : 2).forEach(r => { if (G.inf[g][r] > 1) G.inf[g][r]--; }));
+  if (G.period < G.last && G.tension > 0) {
+    const drop = G.names.length;   /* kalabalık oyunda gerilim daha hızlı yükselir, daha hızlı söner */
+    G.tension = Math.max(0, G.tension - drop);
+    addLog(G, `Yeni Meclis: gerilim ${drop} azaldı.`);
+  }
+  if (G.period >= G.last) {
+    finishGame(G, `${PERIODS[G.period - 1].year} seçimiyle dönem kapandı.`);
+    G.phase = 'over';
+    return;
+  }
+  startPeriod(G);
+}
+
+function finishGame(G, reason) {
+  if (G.over) return;
+  G.over = true; G.endReason = reason;
+  const bonus = players(G).map(p => ctrlCount(G, p));
+  players(G).forEach(p => G.prestige[p] += bonus[p]);
+  G.finalBonus = bonus;
+  const rank = ranking(G), a = rank[0], b = rank[1];
+  G.winner = G.prestige[a] === G.prestige[b] && lastSeats(G, a) === lastSeats(G, b) ? null : a;
+}
+function ranking(G) { return players(G).sort((a, b) => G.prestige[b] - G.prestige[a] || lastSeats(G, b) - lastSeats(G, a) || a - b); }
+
+/* ---- hamleler ---- */
+/* bir partinin bir kurumdaki destek yüzdesi */
+function support(G, id, p) { const s = G.inst[id]; return s.p === p ? s.v * STEP : 0; }
+function coupNeeds(G, p) {
+  const seats = lastSeats(G, p);
+  return [
+    { ok: G.elections.length > 0 && seats * 2 < TOTAL_SEATS, text: 'Meclis’te yarıdan az sandalye', now: G.elections.length ? `${seats}/${TOTAL_SEATS}` : 'henüz seçim yok' },
+    { ok: support(G, 'uni', p) >= COUP_UNI, text: `Üniversitelerden en az %${COUP_UNI} destek`, now: '%' + support(G, 'uni', p) },
+    { ok: support(G, 'ordu', p) >= COUP_ARMY, text: `Ordudan en az %${COUP_ARMY} destek`, now: '%' + support(G, 'ordu', p) }
+  ];
+}
+
+const COST = { darbe: 0, miting: 1, karalama: 1, kurum: 1, teskilat: 2, uzlasma: 1, yatirim: 0, kadro: 0, kart: 1, at: 0 };
+
+function needsVictim(card) { return card.ops.some(o => o[0] === 'inf' && o[1] === 'other'); }
+/* hamlenin hedef alabileceği partiler (card verilmezse karalama) */
+function victims(G, card) {
+  const p = current(G);
+  return card && card.rol === 'opp' ? G.gov.slice() : rivals(G, p);
+}
+function soleVictim(G, card, vi) { if (vi != null) return vi; const l = victims(G, card); return l.length === 1 ? l[0] : null; }
+
+/* geçerli değilse nedenini döndürür, geçerliyse null */
+function whyNot(G, a) {
+  if (G.phase !== 'turn' || G.over || G.queue.length) return 'Şu an hamle yapılamaz.';
+  const p = current(G), r = a.r != null ? RIDX[a.r] : null;
+  if (G.ap < COST[a.type]) return 'Yeterli hamle puanın yok.';
+  switch (a.type) {
+    case 'miting':
+      if (r != null && G.inf[p][r] >= INF_MAX) return 'Bu bölgede nüfuzun zaten en üstte.';
+      return null;
+    case 'karalama': {
+      const vi = soleVictim(G, null, a.vi);
+      if (vi === p) return 'Kendini hedef alamazsın.';
+      if (r != null) {
+        const list = vi != null ? [vi] : rivals(G, p);
+        if (!list.some(o => G.inf[o][r] > floorOf(G, o, r))) return list.some(o => G.inf[o][r]) ? 'Rakibin kalan nüfuzu korunuyor (teşkilat veya Yargı).' : 'Rakibin burada nüfuzu yok.';
+      }
+      return null;
+    }
+    case 'kurum':
+      if (a.i && G.inst[a.i].p === p && G.inst[a.i].v >= INST_MAX) return 'Bu kurum zaten tamamen yanında.';
+      return null;
+    case 'teskilat':
+      if (r != null) {
+        if (G.org[p][r]) return 'Burada zaten teşkilatın var.';
+        if (G.inf[p][r] < 2) return 'Teşkilat için bölgede en az 2 nüfuz gerekir.';
+      }
+      return null;
+    case 'uzlasma':
+      if (G.turn.calm) return 'Her turda yalnız bir kez.';
+      if (G.tension === 0) return 'Gerilim zaten sıfır.';
+      return null;
+    case 'yatirim': case 'kadro':
+      if (!isGov(G, p)) return 'İcraat yalnız hükümetin elinde.';
+      if (G.turn.decree) return 'Bu turda icraat hakkını kullandın.';
+      if (a.type === 'kadro') {
+        const y = ctrl(G, 'yargi');
+        if (y != null && !isGov(G, y)) return 'Yargı muhalefetin yanında: kadrolaşma engellendi.';
+        if (a.i && G.inst[a.i].p === p && G.inst[a.i].v >= INST_MAX) return 'Bu kurum zaten tamamen yanında.';
+      }
+      if (a.type === 'yatirim' && r != null && G.inf[p][r] >= INF_MAX) return 'Bu bölgede nüfuzun zaten en üstte.';
+      return null;
+    case 'kart': {
+      const c = CARD_BY_ID[G.hands[p][a.h]];
+      if (!c) return 'Kart yok.';
+      if (c.rol === 'gov' && !isGov(G, p)) return 'Bu kartı yalnız hükümet oynayabilir.';
+      if (c.rol === 'opp' && (!G.gov.length || isGov(G, p))) return 'Bu kartı yalnız muhalefet oynayabilir (hükümette rakibin olmalı).';
+      const vi = needsVictim(c) ? soleVictim(G, c, a.vi) : null;
+      if (vi != null && !victims(G, c).includes(vi)) return 'Bu parti hedef alınamaz.';
+      const t = a.t || [];
+      for (let k = 0; k < c.pick.length; k++) {
+        const need = c.pick[k];
+        if (t[k] == null) {
+          if (!need.optional && !validTargets(G, c, k, t.slice(0, k), vi).length) return 'Bu kart için uygun bölge yok.';
+          continue;
+        }
+        if (!validTargets(G, c, k, t.slice(0, k), vi).includes(t[k])) return 'Geçersiz hedef.';
+      }
+      return null;
+    }
+    case 'darbe': {
+      const miss = coupNeeds(G, p).filter(x => !x.ok);
+      return miss.length ? 'Darbe şartı eksik: ' + miss.map(x => `${x.text} (${x.now})`).join(', ') : null;
+    }
+    case 'at':
+      return G.hands[p][a.h] ? null : 'Kart yok.';
+    default: return 'Bilinmeyen hamle.';
+  }
+}
+
+/* kartın k. hedefi için seçilebilecek bölgeler */
+function validTargets(G, card, k, chosen, vi) {
+  const p = current(G), need = card.pick[k];
+  const foes = vi != null ? [vi] : victims(G, card);
+  return REGIONS.filter((reg, r) => {
+    if (chosen.includes(reg.id)) return false;
+    if (need.grup && reg.grup !== need.grup) return false;
+    if (need.opp && !foes.some(o => G.inf[o][r] >= need.opp && G.inf[o][r] > floorOf(G, o, r))) return false;
+    if (need.own && G.inf[p][r] < 1) return false;
+    if (need.noorg && G.org[p][r]) return false;
+    return true;
+  }).map(x => x.id);
+}
+
+function act(G, a) {
+  const err = whyNot(G, a);
+  if (err) return { ok: false, err };
+  const p = current(G), r = a.r != null ? RIDX[a.r] : null, me = pname(G, p);
+  let card = null, vi = null;
+  if (a.type === 'kart') {
+    card = CARD_BY_ID[G.hands[p][a.h]];
+    const t = a.t || [];
+    for (let k = 0; k < card.pick.length; k++) if (t[k] == null && !card.pick[k].optional) return { ok: false, err: 'Hedef seç.' };
+    if (needsVictim(card)) { vi = soleVictim(G, card, a.vi); if (vi == null) return { ok: false, err: 'Hedef partiyi seç.' }; }
+  }
+  if (a.type === 'karalama') { vi = soleVictim(G, null, a.vi); if (vi == null) return { ok: false, err: 'Hedef partiyi seç.' }; }
+  G.ap -= COST[a.type];
+  G.turn.moves = (G.turn.moves || 0) + 1;
+  let msg = '';
+  switch (a.type) {
+    case 'miting': {
+      const n = (!G.turn.rally && ctrl(G, 'sermaye') === p) ? 2 : 1;
+      const tense = rivals(G, p).some(o => G.inf[o][r] - G.inf[p][r] >= 2);
+      G.turn.rally++;
+      changeInf(G, p, r, n, false);
+      msg = `${REGIONS[r].name} mitingi: +${n} nüfuz` + (tense ? ', gerilim +1' : '');
+      addLog(G, `${me} ${msg}.`);
+      if (tense) addTension(G, 1, p);
+      break;
+    }
+    case 'karalama': {
+      const n = (!G.turn.smear && ctrl(G, 'emniyet') === p) ? 2 : 1;
+      const quiet = ctrl(G, 'basin') === p;
+      G.turn.smear++;
+      const d = -changeInf(G, vi, r, -n, true);
+      msg = `${REGIONS[r].name}: ${pname(G, vi)} −${d} nüfuz` + (quiet ? '' : ', gerilim +1');
+      addLog(G, `${me} karalama kampanyası, ${msg}.`);
+      if (!quiet) addTension(G, 1, p);
+      break;
+    }
+    case 'kurum': {
+      const army = a.i === 'ordu';
+      lobby(G, a.i, p);
+      const st = G.inst[a.i];
+      msg = `${INST_BY_ID[a.i].name}: ${st.p === p ? 'desteğin %' + st.v * STEP : st.p == null ? 'artık tarafsız' : 'rakip desteği %' + st.v * STEP}` + (army ? ', gerilim +1' : '');
+      addLog(G, `${me}: ${msg}.`);
+      if (army) addTension(G, 1, p);
+      break;
+    }
+    case 'teskilat':
+      G.org[p][r] = 1; msg = `${REGIONS[r].name} teşkilatı kuruldu`; addLog(G, `${me}: ${msg}.`); break;
+    case 'uzlasma':
+      G.turn.calm = 1; msg = 'Uzlaşma çağrısı: gerilim −2'; addLog(G, `${me}: ${msg}.`); addTension(G, -2, p); break;
+    case 'yatirim':
+      G.turn.decree = 1; changeInf(G, p, r, 1, false); msg = `${REGIONS[r].name} yatırımı: +1 nüfuz`; addLog(G, `${me}: ${msg}.`); break;
+    case 'kadro': {
+      G.turn.decree = 1; lobby(G, a.i, p);
+      const quiet = ctrl(G, 'yargi') === p;
+      msg = `${INST_BY_ID[a.i].name} kadrolaşması` + (quiet ? '' : ', gerilim +1');
+      addLog(G, `${me}: ${msg}.`);
+      if (!quiet) addTension(G, 1, p);
+      break;
+    }
+    case 'kart': {
+      const id = G.hands[p].splice(a.h, 1)[0];
+      G.discard.push(id);
+      addLog(G, `${me} “${card.name}” kartını oynadı.`);
+      const lines = applyOps(G, card.ops, p, a.t || [], p, vi);
+      msg = `${card.name}: ${lines.join(' · ') || 'etki yok'}`;
+      break;
+    }
+    case 'at':
+      G.discard.push(G.hands[p].splice(a.h, 1)[0]); msg = 'Kart atıldı'; break;
+    case 'darbe':
+      playerCoup(G, p); msg = 'Yönetime el koydun'; break;
+  }
+  if (G.queue.length) G.phase = 'notice';
+  return { ok: true, msg };
+}
+
+/* ================= bilgisayar rakip ================= */
+function evaluate(G, p) {
+  const pr = projection(G), foes = rivals(G, p), avg = f => foes.reduce((a, o) => a + f(o), 0) / foes.length;
+  const top = Math.max(...foes.map(o => pr[o]));
+  const power = q => REGIONS.reduce((a, _, r) => a + G.inf[q][r] + G.org[q][r] * 1.2 + G.bonus[q][r], 0);
+  let inst = 0;
+  for (const i of INSTS) { const s = G.inst[i.id]; if (s.v) inst += Math.min(2, s.v) * (s.p === p ? 1 : -1 / foes.length); }
+  let v = pr[p] - top * 0.6 - avg(o => pr[o]) * 0.4 + (power(p) - avg(power)) * 0.6 + inst * 1.3
+    + (G.prestige[p] - Math.max(...foes.map(o => G.prestige[o]))) * 4 + G.hands[p].length * 0.4;
+  if (G.tension >= 8) v -= (G.tension - 7) * 4;
+  return v;
+}
+/* zorluk: noise = puanlamaya karışan rastgelelik, blunder = düşünmeden rastgele hamle yapma olasılığı */
+const LEVELS = { kolay: { noise: 30, blunder: 0.95, ap: 2 }, orta: { noise: 10, blunder: 0.55, ap: 3 }, zor: { noise: 0.8, blunder: 0, ap: 3 } };
+const botLevel = G => LEVELS[G.level] || LEVELS.orta;
+/* bot denemelerini kopya üzerinde yapar; yeni rastgele tohum, gelecek rastgele sonuçları görmesini engeller */
+function copyLite(G) { const H = JSON.parse(JSON.stringify(Object.assign({}, G, { log: [], elections: G.elections.slice(-1) }))); H.rs = (Math.floor(Math.random() * 4294967295) >>> 0) || 1; return H; }
+function botCandidates(G) {
+  const p = current(G), out = [];
+  for (const reg of REGIONS) {
+    out.push({ type: 'miting', r: reg.id }, { type: 'teskilat', r: reg.id }, { type: 'yatirim', r: reg.id });
+    for (const o of rivals(G, p)) out.push({ type: 'karalama', r: reg.id, vi: o });
+  }
+  for (const i of INSTS) out.push({ type: 'kurum', i: i.id }, { type: 'kadro', i: i.id });
+  out.push({ type: 'uzlasma' }, { type: 'darbe' });
+  G.hands[p].forEach((id, h) => {
+    const c = CARD_BY_ID[id];
+    for (const vi of needsVictim(c) ? victims(G, c) : [null]) {
+      const t = [];
+      for (let k = 0; k < c.pick.length; k++) {
+        /* çekişmeli ve kalabalık bölgeler önce */
+        const val = rid => { const r = RIDX[rid]; const gap = Math.max(...rivals(G, p).map(o => strength(G, o, r))) - strength(G, p, r); return REGIONS[r].seats / (1 + Math.abs(gap)); };
+        const best = validTargets(G, c, k, t, vi).sort((x, y) => val(y) - val(x))[0];
+        if (best == null) break;
+        t.push(best);
+      }
+      if (t.length >= c.pick.filter(x => !x.optional).length) out.push({ type: 'kart', h, t, vi });
+    }
+  });
+  return out.filter(a => !whyNot(G, a));
+}
+/* en iyi hamleyi döndürür; işe yarar hamle yoksa null */
+function botAction(G) {
+  if ((G.turn.moves || 0) >= 8) return null;
+  const p = current(G), lv = botLevel(G), moves = botCandidates(G);
+  const soft = lv.blunder > 0; /* kolay ve orta: rastgele de olsa ülkeyi darbeye sürüklemez */
+  const risky = H => H.tension >= 8 && H.tension > G.tension;
+  if (soft && G.tension >= 6) { const calm = moves.find(a => a.type === 'uzlasma'); if (calm && Math.random() < 0.75) return calm; }
+  if (Math.random() < lv.blunder) {
+    const any = moves.filter(a => { if (a.type === 'darbe') return false; const H = copyLite(G); act(H, a); return !risky(H); });
+    return any.length ? any[Math.floor(Math.random() * any.length)] : null;
+  }
+  let best = null, score = evaluate(G, p) - 0.01;
+  for (const a of moves) {
+    const H = copyLite(G);
+    act(H, a);
+    if (soft && !H.over && risky(H)) continue;
+    /* oyunu bitiren hamle (üçüncü darbe) yalnız kazandırıyorsa yapılır */
+    const s = H.over ? (H.winner === p ? 1e9 : -1e9) : evaluate(H, p) + Math.random() * lv.noise;
+    if (s > score) { score = s; best = a; }
+  }
+  return best;
+}
+/* bekleyen olay seçimi veya koalisyon kararını bilgisayar verir */
+function botDecide(G) {
+  const n = G.queue[0], d = decider(G);
+  if (d == null) return;
+  if (n.type === 'event') {
+    const scores = EVENT_BY_ID[n.id].choices.map((_, i) => { const H = copyLite(G); choose(H, i); return evaluate(H, d) + Math.random() * botLevel(G).noise; });
+    choose(G, scores.indexOf(Math.max(...scores)));
+    return;
+  }
+  const rec = G.elections[n.idx];
+  if (n.stage === 'propose') {
+    const opts = coalitionOptions(G, rec, d), cost = s => s.length * 10 + s.reduce((a, p) => a + G.prestige[p], 0);
+    coalitionMove(G, opts.map((s, i) => [cost(s), i]).sort((a, b) => a[0] - b[0])[0][1]);
+  } else {
+    /* açık ara öndeki partiyi büyütme */
+    coalitionMove(G, G.prestige[n.list[n.k]] - G.prestige[d] <= 3 ? 1 : 0);
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = {
+  REGIONS, INSTS, CARDS, EVENTS, CONSTITUTION, PERIODS, TEAMS, MAJORITY, TOTAL_SEATS, CARD_BY_ID, EVENT_BY_ID,
+  newGame, migrate, act, whyNot, validTargets, victims, needsVictim, rivals, endTurn, startTurn, ackNotice, choose, current, ctrl, projection,
+  describeOps, HAND_MAX, coupNeeds, support, botAction, botDecide, botCandidates, decider, coalitionMove, coalitionOptions, apportion, evaluate
+};
+
+/* ===== Arayüz ===== */
+(function () {
+'use strict';
+const $app = document.getElementById('app'), $modal = document.getElementById('modal'), $toast = document.getElementById('toast');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---- kalıcı depolama (erişilemezse oyun yine çalışır) ---- */
+const mem = {};
+const store = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return mem[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { mem[k] = v; return false; } },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+};
+const AUTO = 'sandik_auto', SLOT = 'sandik_slot', PREF = 'sandik_pref';
+let pref = Object.assign({ sound: true, music: true, vol: 0.5, mode: 'tam', count: 2 }, store.get(PREF) || {});
+{ /* koltuk ayarları: eski tercih kayıtlarını da tamamlar */
+  const fill = (a, d) => d.map((x, i) => a && a[i] !== undefined ? a[i] : x);
+  const start = ['CHP', 'DP', 'LDP', 'MHP'].map(s => TEAMS.findIndex(t => t.short === s));
+  if (!pref.hist) { pref.teams = start; pref.hist = true; } /* eski tercihten tarihî partilere bir kez geçilir */
+  pref.names = fill(pref.names, ['', '', '', '']).map(x => /^Oyuncu [1-4]$/.test(x) ? '' : x);
+  pref.teams = fill(pref.teams, start);
+  pref.bots = fill(pref.bots, [false, false, false, false]);
+}
+
+let G = null;
+let screen = 'menu';
+let ui = { sel: null, back: 'menu', tab: 0, veil: false, undo: [], pre: false, code: '', botMsg: '', fast: false, region: null };
+let overlay = null; /* oyuncunun açtığı pencere */
+
+/* ---- ekran düzeni: geniş (büyük ekran), orta (tablet), dar (telefon) ---- */
+const layout = () => window.innerWidth >= 960 ? 'wide' : window.innerWidth >= 700 ? 'mid' : 'narrow';
+function fit() {
+  const z = layout() === 'wide' ? Math.max(1, Math.min(2.5, window.innerWidth / 1440, window.innerHeight / 820)) : 1;
+  document.documentElement.style.setProperty('--z', z.toFixed(3));
+}
+
+/* ---- parti renkleri ---- */
+const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const isDark = () => pref.theme === 'dark' || (pref.theme === 'auto' && !!darkQuery && darkQuery.matches);
+const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const softOf = t => isDark() ? mix('#262019', t.color, 0.3) : t.soft;
+function applyColors() {
+  const st = document.documentElement.style, dark = isDark();
+  document.documentElement.classList.toggle('koyu', dark);
+  [0, 1, 2, 3].forEach(i => {
+    const t = G && G.teams[i] !== undefined ? TEAMS[G.teams[i]] : TEAMS[i];
+    st.setProperty('--p' + i, dark ? mix(t.color, '#ffffff', 0.1) : t.color); st.setProperty('--p' + i + 's', softOf(t));
+    st.setProperty('--p' + i + 't', dark ? mix(t.color, '#ffffff', 0.5) : t.color);
+  });
+}
+const nPlayers = () => G.names.length;
+const all = () => G.names.map((_, i) => i);
+const humans = () => all().filter(p => !G.bots[p]);
+const pn = p => `<span class="t${p}">${esc(G.names[p])}</span>`;
+const botTurn = () => !!G && (G.phase === 'turn' || G.phase === 'handoff') && G.bots[current(G)];
+
+/* ---- ses ---- */
+let ac = null;
+function beep(freqs, dur, type) {
+  if (!pref.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    freqs.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * dur * 0.8;
+      o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur);
+    });
+  } catch (e) {}
+}
+const sfx = {
+  tap: () => beep([520], 0.07), move: () => beep([392, 587], 0.1), bad: () => beep([150], 0.16, 'square'),
+  event: () => beep([330, 440], 0.16), elect: () => beep([392, 494, 587, 784], 0.18), coup: () => beep([98, 92, 82], 0.3, 'sawtooth')
+};
+
+let toastT;
+function toast(m) { $toast.textContent = m; $toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $toast.classList.remove('on'), 2600); }
+
+function stamp() { return { t: Date.now(), G }; }
+let warned = false;
+function autosave() {
+  if (!G) return;
+  if (!store.set(AUTO, stamp()) && !warned) { warned = true; toast('Bu tarayıcı kayda izin vermiyor. Menüden “kayıt kodu” al.'); }
+}
+function validSave(x) {
+  const g = x && x.G;
+  return !!(g && (g.ver === 1 || g.ver === 2) && Array.isArray(g.names) && g.names.length >= 2 && g.names.length <= 4 && Array.isArray(g.inf) && g.inst && Array.isArray(g.queue) && g.period >= 1);
+}
+function describeSave(x) {
+  const g = x.G, d = new Date(x.t);
+  return `${g.names.map(esc).join(' – ')} · ${g.over ? 'bitti' : PERIODS[g.period - 1].year + ' dönemi'} · prestij ${g.prestige.join('–')}<br><span class="mute">${d.toLocaleDateString('tr-TR')} ${d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span>`;
+}
+function loadGame(x) {
+  G = migrate(JSON.parse(JSON.stringify(x.G)));
+  ui.sel = null; ui.undo = []; ui.botMsg = ''; ui.region = null; ui.veil = G.phase === 'turn' && !G.bots[current(G)]; overlay = null; screen = 'game';
+  autosave(); render(); window.scrollTo(0, 0);
+}
+const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/\s+/g, '')))));
+
+/* ================= ekranlar ================= */
+const EMBLEM = '<svg viewBox="0 0 120 92" aria-hidden="true"><g fill="none" style="stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"><path d="M24 44h72v42H24z" style="fill:var(--paper2)"/><path d="M16 44h88" /><path d="M46 44h28" stroke-width="7"/><path d="M50 8l26 6-7 28-26-6z" style="fill:var(--ballot)"/><path d="M54 24l6 5 9-11" stroke="#9d2a22"/></g><circle cx="60" cy="66" r="9" fill="#9d2a22"/></svg>';
+
+function vMenu() {
+  const a = store.get(AUTO);
+  const has = validSave(a) && !a.G.over;
+  return `<div class="hero">${EMBLEM}<div class="rule"></div><h1>Sandık<em>&amp;</em>Süngü</h1><div class="rule"></div>
+  <p class="serif">1946–1977 · 2–4 partili siyaset oyunu<br><span class="mute">Aynı cihazda sırayla veya bilgisayara karşı · İnternetsiz · Kayıtlı</span></p></div>
+  ${has ? `<button class="block primary" data-a="resume">▶ Devam Et</button><p class="mute center">${describeSave(a)}</p>` : ''}
+  <button class="block ${has ? '' : 'primary'}" data-a="go" data-v="new">Yeni Oyun</button>
+  <button class="block" data-a="howto">📖 Nasıl Oynanır?</button>
+  <button class="block" data-a="go" data-v="saves">💾 Kayıtlar</button>
+  <button class="block" data-a="music" data-v="toggle">${pref.music ? '🎵 Müzik açık' : '🔕 Müzik kapalı'}</button>
+  <button class="block" data-a="ov" data-v="settings">⚙️ Ayarlar</button>
+  <p class="mute center" style="margin-top:16px">Olay kartları gerçek tarihten esinlenir; oyundaki etkiler kurgudur. Tarihî parti adları yalnız oyun içindir; partilerin güçleri eşittir. Amblemler oyuna özeldir, gerçek parti logoları değildir.<br>Harita: turkey-map-react (MIT, © 2020 Erdi Gökçe).</p>`;
+}
+
+function vNew() {
+  const seats = Array.from({ length: pref.count }, (_, i) => {
+    const t = TEAMS[pref.teams[i]], bot = pref.bots[i];
+    return `<div class="seat" style="border-color:${t.color};background:${softOf(t)}">
+    <div class="row" style="flex-wrap:nowrap">${logo(t, 'lg')}
+    <select id="tm${i}" data-seat="${i}" class="grow" aria-label="${i + 1}. koltuğun partisi">${[['Tarihî partiler', true], ['Kurgusal partiler', false]].map(([label, h]) => `<optgroup label="${label}">${TEAMS.map((x, k) => !!x.year === h ? `<option value="${k}" ${k === pref.teams[i] ? 'selected' : ''}>${x.year ? `${x.short} · ${x.name} (${x.year})` : `${x.name} (${x.desc})`}</option>` : '').join('')}</optgroup>`).join('')}</select>
+    <button class="small" data-a="bot" data-v="${i}">${bot ? '🤖 Bilgisayar' : '👤 İnsan'}</button></div>
+    ${bot ? '' : `<input id="nm${i}" maxlength="14" value="${esc(pref.names[i])}" placeholder="Adın (boşsa ${t.short})" autocomplete="off" aria-label="${i + 1}. oyuncunun adı" style="margin-top:7px">`}</div>`;
+  }).join('');
+  return `${topBar('Yeni Oyun', 'menu')}
+  <div class="box"><label>Kaç parti?</label>
+  <div class="row">${[2, 3, 4].map(n => `<button data-a="count" data-v="${n}" class="grow ${pref.count === n ? 'sel' : ''}">${n}</button>`).join('')}</div></div>
+  <div class="box"><label>Partiler ve oyuncular</label>${seats}
+  <p class="mute">Partilerin güçleri eşittir; fark yalnız ad ve renktedir. Parantezdeki yıl gerçek kuruluş yılıdır, oyunda her parti baştan oynanabilir. Aynı renkteki iki parti birlikte seçilemez. 👤/🤖 düğmesiyle koltuğu bilgisayara verebilirsin.</p></div>
+  ${pref.bots.slice(0, pref.count).some(Boolean) ? `<div class="box"><label>Bilgisayar zorluğu</label>${levelRow(pref.level || 'orta')}</div>` : ''}
+  <div class="box"><label>Oyun süresi</label>
+  <div class="row"><button data-a="mode" data-v="tam" class="grow ${pref.mode === 'tam' ? 'sel' : ''}">Tam<br><span class="mute">8 seçim · 1946–1977</span></button>
+  <button data-a="mode" data-v="kisa" class="grow ${pref.mode === 'kisa' ? 'sel' : ''}">Kısa<br><span class="mute">4 seçim · 1946–1961</span></button></div></div>
+  <button class="block primary" data-a="prestart">Devam → Nasıl Oynanır</button>
+  <button class="block" data-a="start">Kuralları biliyorum, başla</button>`;
+}
+
+function levelRow(cur) {
+  return `<div class="row">${[['kolay', '🙂 Kolay'], ['orta', '😐 Orta'], ['zor', '😠 Zor']].map(([v, label]) => `<button class="grow ${cur === v ? 'sel' : ''}" data-a="level" data-v="${v}" aria-pressed="${cur === v}">${label}</button>`).join('')}</div>`;
+}
+function topBar(title, back) {
+  return `<div class="top"><button class="small" data-a="go" data-v="${back}" aria-label="Geri">← Geri</button><div class="title"><b>${title}</b></div><span style="width:62px"></span></div>`;
+}
+
+/* ---- nasıl oynanır ---- */
+const HOW = [
+  ['Amaç', () => `<h3>Amaç</h3><p><b>2, 3 veya 4 parti</b>, 1946’dan 1977’ye kadar Türkiye siyasetinde yarışır. Her dönem bir <b>genel seçimle</b> biter. Seçim kazanmak, hükümet kurmak ve kurumlarda etkili olmak <b>prestij puanı</b> getirir. Oyun sonunda prestiji yüksek olan kazanır.</p>
+  <p>İnsan oyuncular aynı cihazda sırayla oynar. Boş koltuklara <b>bilgisayar rakip</b> koyabilirsin; tek başına da oynanır. Zorluk (Kolay, Orta, Zor) yeni oyun ekranından veya ⚙️ Ayarlar’dan seçilir; oyunun ortasında da değiştirilebilir.</p>
+  <div class="box"><b>Oyunu kazanma yolları</b><ul><li><b>Prestij:</b> son seçimden sonra en çok puan sende olsun.</li><li><b>Mutlak iktidar:</b> bir seçimde aşağıdaki sandalye sayısını alır ve o anda <b>en az 4 kurum</b> senin yanındaysa oyun hemen biter, sen kazanırsın.</li></ul>
+  <table><tr><th>Parti sayısı</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr><tr><td>Gereken sandalye (45’te)</td><td class="num">30</td><td class="num">28</td><td class="num">26</td></tr></table></div>
+  <p>Gerilimi fazla yükseltirsen ordu müdahale eder. <b>Üçüncü darbede</b> oyun o anda biter ve prestiji yüksek olan kazanır.</p>`],
+  ['Tahta', () => `<h3>Bölgeler</h3><p>Haritada 7 bölge ve toplam <b>45 sandalye</b> vardır. Hükümeti tek başına kurmak için <b>23</b> gerekir.</p>
+  <table><tr><th>Bölge</th><th>Tür</th><th class="num">Sandalye</th></tr>${REGIONS.map(r => `<tr><td>${r.name}</td><td>${r.grup === 'sanayi' ? 'sanayi' : 'kırsal'}</td><td class="num">${r.seats}</td></tr>`).join('')}</table>
+  <h3>Nüfuz</h3><p>Her partinin her bölgede 0–8 arası <b>nüfuzu</b> vardır. Oyun başında herkes her bölgede 1 nüfuzla başlar.</p>
+  <h3>Harita</h3><p>Bölgeye <b>tıklayınca statları</b> açılır: nüfuz, teşkilat, güç, bugün seçim olsa sandalye ve geçmiş seçimler. Her bölge, orada seçim gücü en yüksek olan partinin <b>rengini alır</b>; eşitlik varsa gri olur. Büyük ekranda yuvarlaklardaki sayı nüfuzdur.</p>
+  <p class="mute">Telefon gibi dar ekranlarda harita yerine bölge kutuları gösterilir:</p>
+  <ul><li><b>2 partide:</b> soldaki sayı 1. oyuncunun, sağdaki 2. oyuncunun nüfuzudur; ortadaki üçlü, seçim bugün yapılsa sandalyelerin dağılımıdır (1. – küçük partiler – 2.).</li><li><b>3–4 partide:</b> her partinin kendi renginde bir sütunu vardır. Büyük sayı nüfuz, altındaki renkli kutucuk bugün seçim olsa alacağı sandalyedir.</li></ul>
+  <h3>Teşkilat ★</h3><p>Bir bölgede kurduğun teşkilat kalıcıdır: seçimde <b>+1 güç</b> verir ve rakip hamleleri nüfuzunu 1’in altına indiremez.</p><p>Kutudaki ⚙ işareti Sendika desteğinden, +1 işareti Sandık Müşahitleri kartından gelen ek seçim gücüdür.</p>
+  <h3>Kurumlar</h3><p>7 kurumun her biri ya tarafsızdır ya da bir partiye <b>%25, %50, %75 veya %100</b> destek verir. <b>%50 ve üstündeyse senin yanındadır</b> ve özel gücünü kullanırsın. Kurum başka bir partiyi desteklerken yaptığın kulis önce onun desteğini %25 azaltır.</p>`],
+  ['Tur Akışı', () => `<h3>Bir dönem adım adım</h3><ol>
+  <li><b>Olay kartı</b> açılır (tarihten bir gelişme). Bazı kartlarda iki seçenekten biri seçilir: hükümet varsa <b>Başbakan’ın partisi</b>, yoksa o turda ilk oynayan seçer.</li>
+  <li><b>1. tur:</b> herkes sırayla oynar. Önce hükümet oynar; hükümet yoksa ilk başlayan dönemden döneme değişir.</li>
+  <li><b>İkinci olay kartı</b> açılır. Seçimli bir kartsa bu kez <b>ana muhalefet</b> karar verir.</li>
+  <li><b>2. tur:</b> sıra prestije göre dizilir. Önde olan önce, <b>geride olan en son</b> oynar ve seçimden önceki son sözü söyler (eşitlikte 1. turun tersi).</li>
+  <li><b>Seçim</b> yapılır, gerekirse koalisyon kurulur, prestij dağıtılır, yeni dönem başlar.</li></ol>
+  <p>Oyuna ilk başlayan <b>2 koz kartıyla</b>, sırada ondan sonra gelenler birer fazlasıyla (3, 4, 5) başlar. Bu, sonra oynamanın telafisidir.</p>
+  <h3>Senin turun</h3><ol><li>Cihazı al, “Hazırım”a dokun. Kartların gizlidir; başkası ekrana bakmasın.</li><li>Kart çekersin: hükümet partisiysen <b>1</b>, değilsen <b>2</b> (Üniversiteler yanındaysa +1). Elinde en çok 6 kart olabilir.</li><li><b>3 hamle puanı</b> harcarsın.</li><li>“Turu Bitir” dersin.</li></ol>
+  <p class="mute">Turu bitirmeden önce “Geri Al” ile hamlelerini geri alabilirsin. Kart çektiren bir hamle veya darbe geri alınamaz.</p>`],
+  ['Hamleler', () => `<h3>Hamleler</h3><table><tr><th>Hamle</th><th class="num">Puan</th><th>Ne yapar?</th></tr>
+  <tr><td><b>Miting</b></td><td class="num">1</td><td>Seçtiğin bölgede +1 nüfuz. Orada bir rakip senden 2 veya daha fazla öndeyse gerilim +1.</td></tr>
+  <tr><td><b>Karalama</b></td><td class="num">1</td><td>Seçtiğin bölgede bir rakip −1 nüfuz (3–4 partide hedefi sen seçersin). Gerilim +1.</td></tr>
+  <tr><td><b>Teşkilat</b></td><td class="num">2</td><td>En az 2 nüfuzun olan bölgeye kalıcı teşkilat.</td></tr>
+  <tr><td><b>Kurum</b></td><td class="num">1</td><td>Bir kurumdaki desteğini %25 artır (rakip destekliyorsa önce onunkini azaltır). Ordu’yu siyasete çekmek gerilim +1.</td></tr>
+  <tr><td><b>Uzlaşma</b></td><td class="num">1</td><td>Gerilim −2. Turda bir kez.</td></tr>
+  <tr><td><b>Koz kartı</b></td><td class="num">1</td><td>Elindeki bir kartı oyna.</td></tr>
+  <tr><td><b>Kart atma</b></td><td class="num">0</td><td>İstemediğin kartı at, yer aç.</td></tr></table>
+  <h3>Hükümetin icraatı</h3><p>Hükümetteysen (koalisyon ortağı da olsan) turda bir kez, hamle puanı harcamadan birini yaparsın:</p><ul><li><b>Yatırım:</b> bir bölgede +1 nüfuz.</li><li><b>Kadrolaşma:</b> bir kurumda desteğin +%25, gerilim +1. Yargı senin yanındaysa gerilim artmaz; bir muhalefet partisinin yanındaysa bu hamle yapılamaz.</li></ul>
+  <p>İktidarın bedeli de var: her seçimden sonra Başbakan’ın partisinin en güçlü iki bölgesinde, ortakların en güçlü bir bölgesinde nüfuz 1 düşer (yıpranma).</p>`],
+  ['Kurumlar', () => `<h3>Kurumların güçleri</h3><p>Bir kurum yanındayken (%50 ve üstü destek):</p><table>${INSTS.map(i => `<tr><td style="white-space:nowrap">${i.icon} <b>${i.name}</b></td><td>${i.power}</td></tr>`).join('')}</table>
+  <p>Ayrıca her seçimde yanındaki <b>her 2 kurum için +1 prestij</b>, oyun sonunda ise <b>her kurum için +1 prestij</b> alırsın.</p>`],
+  ['Gerilim ve Darbe', () => `<h3>Gerilim</h3><p>Gerilim 0–10 arasıdır, oyun 2 ile başlar. Karalama, rakibin kalesinde miting, orduyla oynamak, kadrolaşma, koalisyonlar, bazı kartlar ve olaylar gerilimi artırır. Uzlaşma düşürür. Her seçimden sonra <b>parti sayısı kadar</b> (2, 3 ya da 4) azalır.</p>
+  <p>Gerilim <b>6 ve üstündeyken</b> kutuplaşma küçük partileri büyütür (nispi temsilde daha çok sandalye alırlar).</p>
+  <h3>Darbe (gerilim 10 olunca)</h3><ul>
+  <li>Gerilimi 10’a çıkaran parti <b>−3 prestij</b> alır. Bir olay ya da seçim sonucu çıkardıysa Başbakan’ın partisi −2 alır.</li>
+  <li>Başbakan’ın partisi en güçlü 3 bölgesinde −2, koalisyon ortakları 2 bölgesinde −2, muhalefet partileri 2 bölgesinde −1 nüfuz kaybeder. <b>Ordu yanında olan</b> kayıp yaşamaz.</li>
+  <li>Bütün kurumlarda destek %25 azalır.</li>
+  <li>Hükümet düşer, seçime kadar <b>ara rejim</b> olur (icraat yok, herkes 2 kart çeker).</li>
+  <li>İlk darbeden sonra seçimler nispi temsille yapılır. Gerilim 3’e iner.</li>
+  <li><b>Üçüncü darbe oyunu bitirir.</b></li></ul>
+  <h3>Darbe tuşu (sen yaparsan)</h3><p>Kendi turunda, üç şart birden tutuyorsa <b>“Darbe Yap”</b> tuşu açılır:</p>
+  <ul><li>Son seçimde <b>yarıdan az milletvekilin</b> var (45’te 23’ten az). İlk seçimden önce yapılamaz.</li><li><b>Üniversitelerden en az %50</b> destek.</li><li><b>Ordudan en az %75</b> destek.</li></ul>
+  <p>Sonuç: hükümet düşer ve <b>tek başına sana</b> geçer, <b>+${COUP_PP} prestij</b> alırsın. <b>Bedeli ağır: kendi nüfuzun her bölgede yarıya iner</b> (küsurat aşağı yuvarlanır; 5 nüfuz 2 olur, 1 nüfuz 0 olur). Eski hükümet partileri en güçlü 2 bölgesinde −2, öteki rakipler 2 bölgesinde −1 nüfuz kaybeder. Ordu yeniden tarafsız olur, gerilim ${COUP_TENSION} olur, seçimler nispi temsile geçer. Hamle puanı harcamaz, geri alınamaz. <b>Müdahale sayısına eklenir:</b> üçüncüsü oyunu bitirir.</p>`],
+  ['Seçim ve Puan', () => `<h3>Seçim gücü</h3><p>Bir bölgedeki gücün = nüfuz + teşkilat (1) + Sendika desteği (sanayi bölgesinde 1) + kart desteği.</p>
+  <h3>İki seçim sistemi</h3><ul><li><b>Çoğunluk sistemi</b> (ilk dönemler): bölgede en güçlü olan <b>bütün sandalyeleri</b> alır. En güçlüler eşitse sandalyeler aralarında bölünür, artan küçük partilere gider. Çok partili oyunda 1 güçlük fark bile her şeyi belirler.</li>
+  <li><b>Nispi temsil</b> (1961’den veya ilk darbeden itibaren): sandalyeler güce oranla paylaşılır. Küçük partiler de pay alır.</li></ul>
+  <h3>Prestij</h3><table><tr><th>Durum</th><th class="num">Puan</th></tr>
+  <tr><td>23+ sandalye: tek başına hükümet</td><td class="num">+3</td></tr>
+  <tr><td>2 partide çoğunluk yok: büyük olan küçük partilerle hükümet (gerilim +1)</td><td class="num">+2</td></tr>
+  <tr><td>2 partide sandalyeler eşit: hükümet değişmez</td><td class="num">+1 / +1</td></tr>
+  <tr><td>3–4 partide koalisyon (gerilim +1)</td><td class="num">Başbakan +2, ortaklar +1</td></tr>
+  <tr><td>3–4 partide azınlık hükümeti (gerilim +2)</td><td class="num">+1</td></tr>
+  <tr><td>Güçlü muhalefet: 2 partide 16+, 3 partide 11+, 4 partide 8+ sandalye</td><td class="num">+1</td></tr>
+  <tr><td>Her 2 kurum (seçimde)</td><td class="num">+1</td></tr>
+  <tr><td>Her kurum (oyun sonunda)</td><td class="num">+1</td></tr></table>
+  <p>Seçimden sonra 5 ve üstü nüfuzlar 1 azalır (heyecan söner). Son prestij eşitse son seçimde çok sandalye alan kazanır.</p>`],
+  ['Koalisyon', () => `<h3>Koalisyon pazarlığı (3–4 parti)</h3><p>Hiçbir parti 23 sandalyeye ulaşamazsa pazarlık başlar.</p><ol>
+  <li>Hükümet kurma görevi <b>en çok sandalyesi olan</b> partiye verilir (eşitlikte prestiji düşük olana).</li>
+  <li>Görevli parti, toplamda 23’ü geçen ortaklardan birini seçip <b>teklif eder</b> ya da görevi devreder.</li>
+  <li>Teklifteki her parti <b>kabul</b> veya <b>ret</b> der. Biri reddederse görev sıradaki partiye geçer.</li>
+  <li>Kimse kuramazsa en büyük parti <b>azınlık hükümeti</b> kurar.</li></ol>
+  <p>Koalisyonda ilk parti Başbakanlığı alır. Ortak olmak puan ve icraat hakkı getirir, ama rakibini de güçlendirirsin. Dışarıda kalıp güçlü muhalefet olmak bazen daha kârlıdır.</p>`],
+  ['Koz Kartları', () => `<h3>Koz kartları (${CARDS.reduce((a, c) => a + c.n, 0)} kart)</h3><p class="mute">Her kartı oynamak 1 hamle puanıdır.</p><table><tr><th>Kart</th><th>Etki</th><th class="num">Adet</th></tr>${CARDS.map(c => `<tr><td><b>${c.name}</b></td><td>${c.text}</td><td class="num">${c.n}</td></tr>`).join('')}</table>`],
+  ['Olaylar', () => `<h3>Olay kartları (${EVENTS.length + 1} kart)</h3><p>Her dönemde 7 karttan rastgele 2’si çıkar; her oyun farklı geçer. 1961 Anayasası kartı, o ana kadar darbe olmadıysa 1961 döneminde ayrıca gelir.</p>
+  <p class="mute">“Başbakan’ın partisi” ve “ana muhalefet” etkileri, o sırada hükümet yoksa uygulanmaz.</p>${PERIODS.map((p, i) => `<h3>${p.span}</h3><table>${EVENTS.filter(e => e.p === i + 1).sort((a, b) => a.year - b.year).map(e => `<tr><td><b>${e.year} · ${e.title}</b><br>${e.choices ? e.choices.map(c => `<span class="mute">Seçenek “${c.label}”: ${describeOps(null, c.ops).join(' · ')}</span>`).join('<br>') : `<span class="mute">${describeOps(null, e.ops).join(' · ')}</span>`}</td></tr>`).join('')}</table>`).join('')}`],
+  ['İpuçları', () => `<h3>Örnek bir tur</h3><p>Muhalefettesin, 2 kart çektin. (1) İç Anadolu’da miting: +1 nüfuz. (2) İş Dünyası’nı 1 adım çek. (3) “Radyo Konuşması” kartıyla Marmara’da +2 nüfuz. Turu bitir.</p>
+  <h3>İpuçları</h3><ul><li>Çoğunluk sisteminde bölgeyi 1 farkla almak yeter; fazla yığma.</li><li>Marmara ve İç Anadolu toplam 17 sandalyedir.</li><li>Üç dört partide herkesle her yerde kavga etme; birkaç bölgeyi sağlam tut.</li><li>Koalisyon teklifi gelince prestij tablosuna bak: lideri Başbakan yapmak ona 2 puan verir.</li><li>İş Dünyası erken alınırsa her tur fazladan nüfuz getirir.</li><li>Gerilim 8–9’dayken rakip bir olayla bile seni zora sokabilir. Uzlaşmayı unutma.</li><li>Hükümetteyken icraatı kullanmayı unutma, bedavadır.</li><li>Darbe seni hükümete taşır ama seçmeni kaçırır: sonraki seçimden önce nüfuzunu toparlayacak zamanın olsun.</li></ul>`]
+];
+function howBody(tab) {
+  return `<div class="tabs">${HOW.map((h, i) => `<button class="small ${i === tab ? 'sel' : ''}" data-a="tab" data-v="${i}">${i + 1}. ${h[0]}</button>`).join('')}</div>
+  <div class="box">${HOW[tab][1]()}</div>
+  <div class="row"><button class="grow" data-a="tab" data-v="${tab - 1}" ${tab === 0 ? 'disabled' : ''}>← Önceki</button><button class="grow" data-a="tab" data-v="${tab + 1}" ${tab === HOW.length - 1 ? 'disabled' : ''}>Sonraki →</button></div>`;
+}
+function vHow() {
+  return `${topBar('Nasıl Oynanır?', ui.back)}${howBody(ui.tab)}
+  ${ui.pre ? '<button class="block primary" data-a="start">Oyuna Başla ▶</button>' : ''}`;
+}
+
+/* ---- kayıtlar ---- */
+function savesBody() {
+  const rows = [1, 2, 3].map(n => {
+    const s = store.get(SLOT + n), ok = validSave(s);
+    return `<div class="box"><b>Kayıt ${n}</b><p>${ok ? describeSave(s) : '<span class="mute">Boş</span>'}</p><div class="row">
+    ${G && screen === 'game' ? `<button class="small" data-a="save" data-v="${n}">Buraya kaydet</button>` : ''}
+    ${ok ? `<button class="small primary" data-a="load" data-v="${n}">Yükle</button><button class="small" data-a="del" data-v="${n}">Sil</button>` : ''}</div></div>`;
+  }).join('');
+  const a = store.get(AUTO);
+  return `<p class="mute">Oyun her hamleden sonra otomatik kaydedilir. Ayrıca 3 kayıt yuvası vardır.</p>
+  ${validSave(a) ? `<div class="box"><b>Otomatik kayıt</b><p>${describeSave(a)}</p><button class="small primary" data-a="load" data-v="auto">Yükle</button></div>` : ''}${rows}
+  <div class="box"><b>Kayıt kodu (yedek / başka cihaz)</b><p class="mute">Kodu al, bir yere yapıştırıp sakla. Geri yüklemek için kutuya yapıştır.</p>
+  <textarea id="code" aria-label="Kayıt kodu" spellcheck="false">${esc(ui.code)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="small" data-a="export" ${G || validSave(a) ? '' : 'disabled'}>Kodu al</button><button class="small" data-a="copy">Kopyala</button><button class="small" data-a="import">Koddan yükle</button></div></div>`;
+}
+function vSaves() { return `${topBar('Kayıtlar', 'menu')}${savesBody()}`; }
+
+/* ================= oyun tahtası ================= */
+function cardsOf(p) { return G.hands[p].map(id => CARD_BY_ID[id]); }
+
+function headerHtml() {
+  return `<div class="top"><button class="small" data-a="ov" data-v="menu" aria-label="Oyun menüsü">☰</button>
+  <div class="title"><b>${periodLabel(G)}</b><span class="mute">Dönem ${G.period}/${G.last} · Tur ${G.round + 1}/2 · ${G.sys === 'nispi' ? 'Nispi temsil' : 'Çoğunluk sistemi'}</span></div>
+  <button class="small" data-a="music" data-v="toggle" aria-label="${pref.music ? 'Müziği kapat' : 'Müziği aç'}" aria-pressed="${pref.music}">${pref.music ? '🎵' : '🔕'}</button><button class="small" data-a="ov" data-v="log" aria-label="Gazete">📰</button><button class="small" data-a="ov" data-v="help" aria-label="Kurallar">?</button></div>`;
+}
+function govBadge(p) {
+  if (isGov(p)) return `<span class="badge gov">${G.gov.length > 1 ? (G.gov[0] === p ? 'BAŞBAKAN' : 'ORTAK') : 'HÜKÜMET'}</span>`;
+  return `<span class="badge">${G.gov.length ? 'MUHALEFET' : 'HÜKÜMET YOK'}</span>`;
+}
+const isGov = p => G.gov.includes(p);
+function scoresHtml(active) {
+  const n = nPlayers();
+  return `<div class="scores n${n}">${all().map(p => {
+    const t = team(G, p);
+    return `<div class="score p${p} ${active === p ? 'now' : ''}"><div class="nm">${logo(t)} ${esc(G.names[p])}</div>
+    <div class="row sc"><span><span class="pp t${p}">${G.prestige[p]}</span> <span class="mute">prestij</span></span>${govBadge(p)}</div>
+    <div class="mute">${G.names[p] === t.short ? '' : t.short + ' ·'} 🂠 ${G.hands[p].length} kart</div></div>`;
+  }).join('')}</div>`;
+}
+/* sandalye çubuğu sırası: 2 partide küçük partiler ortada */
+function seatOrder() { const n = nPlayers(); return n === 2 ? [0, n, 1] : all().concat(n); }
+const seatColor = i => i === nPlayers() ? 'var(--other)' : `var(--p${i})`;
+function meters() {
+  const t = projection(G), two = nPlayers() === 2;
+  const lab = two ? `<span class="t0">${t[0]}</span><span>Bugün seçim olsa (çoğunluk: ${MAJORITY})</span><span class="t1">${t[1]}</span>`
+    : `<span>Bugün seçim olsa (çoğunluk: ${MAJORITY})</span><span>${all().map(p => `<b class="chip" style="background:var(--p${p})">${t[p]}</b>`).join(' ')}</span>`;
+  return `<div class="meter"><div class="lab">${lab}</div>
+  <div class="bar">${seatOrder().map(i => `<i style="width:${t[i] / TOTAL_SEATS * 100}%;background:${seatColor(i)}"></i>`).join('')}${two ? '<span class="mid"></span>' : ''}</div></div>
+  <div class="meter"><div class="lab"><span>Gerilim ${G.tension}/10</span><span>${G.tension >= 8 ? '⚠️ Darbe kapıda!' : G.coups ? 'Darbe sayısı: ' + G.coups + '/3' : '10 olursa darbe'}</span></div>
+  <div class="tens">${Array.from({ length: 10 }, (_, i) => `<i class="${i < G.tension ? 'on' : ''} ${G.tension >= 7 ? 'hot' : ''}"></i>`).join('')}</div></div>`;
+}
+
+/* seçili eylem için bir hedefin durumu */
+function targetState(kind, id) {
+  const s = ui.sel;
+  if (!s) return '';
+  if (s.type === 'kart') {
+    if (kind !== 'region') return 'dim';
+    if (s.t.includes(id)) return 'picked';
+    const c = CARD_BY_ID[G.hands[current(G)][s.h]];
+    return validTargets(G, c, s.t.length, s.t, s.vi).includes(id) ? 'target' : 'dim';
+  }
+  const wantsInst = s.type === 'kurum' || s.type === 'kadro';
+  if ((kind === 'inst') !== wantsInst) return 'dim';
+  return whyNot(G, kind === 'inst' ? { type: s.type, i: id } : { type: s.type, r: id }) ? 'dim' : 'target';
+}
+
+function mapHtml() {
+  const n = nPlayers(), two = n === 2;
+  return `<div class="map">${REGIONS.map((r, i) => {
+    const s = regionSeats(G, i), str = all().map(p => strength(G, p, i));
+    const max = Math.max(...str), top = all().filter(p => str[p] === max);
+    const lead = max > 0 && top.length === 1 ? 'l' + top[0] : '';
+    const mark = p => (G.org[p][i] ? '★' : '') + (ctrl(G, 'sendika') === p && r.grup === 'sanayi' && (G.inf[p][i] || G.org[p][i]) ? '⚙' : '') + (G.bonus[p][i] ? '+' + G.bonus[p][i] : '');
+    const body = two
+      ? `<div class="v"><span class="t0">${G.inf[0][i]}<span class="org">${mark(0)}</span></span><small>${s[0]}–${s[2]}–${s[1]}</small><span class="t1"><span class="org">${mark(1)}</span>${G.inf[1][i]}</span></div>`
+      : `<div class="vn" style="grid-template-columns:repeat(${n},1fr)">${all().map(p => `<span class="t${p}"><b>${G.inf[p][i]}</b><em style="background:var(--p${p})">${s[p]}</em><u>${mark(p) || '&nbsp;'}</u></span>`).join('')}</div>`;
+    return `<button class="tile ${lead} ${targetState('region', r.id)}" style="grid-area:${r.id}" data-a="region" data-v="${r.id}" aria-label="${r.name}, ${r.seats} sandalye, nüfuz ${all().map(p => G.inf[p][i]).join(', ')}">
+    <div class="n">${r.name}<span>${r.seats}</span></div>${body}
+    <div class="split">${seatOrder().map(k => `<i style="width:${s[k] / r.seats * 100}%;background:${seatColor(k)}"></i>`).join('')}</div></button>`;
+  }).join('')}</div>`;
+}
+/* bölgede seçim gücü en yüksek parti; eşitlikte 'tie', kimse yoksa null */
+function leader(i) {
+  const str = all().map(p => strength(G, p, i)), max = Math.max(...str);
+  if (max <= 0) return null;
+  const top = all().filter(p => str[p] === max);
+  return top.length === 1 ? top[0] : 'tie';
+}
+const leadName = i => { const l = leader(i); return l === null ? 'kimse yok' : l === 'tie' ? 'başa baş' : pn(l); };
+
+function geoHtml() {
+  const n = nPlayers(), gap = 29;
+  const lands = REGIONS.map((r, i) => {
+    const l = leader(i), fill = l === null ? 'var(--paper2)' : l === 'tie' ? 'var(--other)' : `var(--p${l})`;
+    const label = `${r.name}, ${r.seats} sandalye, önde: ${l === null ? 'kimse' : l === 'tie' ? 'başa baş' : esc(G.names[l])}`;
+    return `<path class="land ${targetState('region', r.id)}" d="${MAP[r.id].d}" style="fill:${fill}" data-a="region" data-v="${r.id}" role="button" tabindex="0" aria-label="${label}"><title>${label}</title></path>`;
+  }).join('');
+  const marks = REGIONS.map(r => {
+    const st = targetState('region', r.id), cls = st === 'target' || st === 'picked' ? st : ui.region === r.id ? 'seld' : '';
+    return cls ? `<path class="ring ${cls}" d="${MAP[r.id].d}"/>` : '';
+  }).join('');
+  const tags = REGIONS.map((r, i) => {
+    const [x, y] = MAP[r.id].at, s = regionSeats(G, i);
+    const chips = all().map(p => {
+      const cx = (p - (n - 1) / 2) * gap;
+      return `<g transform="translate(${cx.toFixed(1)},9)"><circle r="13" style="fill:var(--p${p})"/><text y="5.5" class="num">${G.inf[p][i]}</text>${G.org[p][i] ? '<text x="10" y="-7" class="star">★</text>' : ''}</g>`;
+    }).join('');
+    return `<g class="tag ${targetState('region', r.id) === 'dim' ? 'dim' : ''}" transform="translate(${x},${y})"><text y="-13" class="name">${r.name} · ${r.seats}</text>${chips}<text y="39" class="seats">sandalye ${all().map(p => s[p]).join('–')}</text></g>`;
+  }).join('');
+  return `<div class="geo"><svg viewBox="-6 -6 ${MAP_W + 12} ${MAP_H + 12}" role="group" aria-label="Türkiye haritası">${lands}<g pointer-events="none">${marks}${tags}</g></svg>
+  <p class="mute center">Renk: bölgede önde olan parti (gri: başa baş) · Yuvarlaktaki sayı: nüfuz · ★ teşkilat · Bölgeye tıkla: ayrıntılar</p></div>`;
+}
+
+/* bir bölgenin bütün sayıları: hem yan panelde hem açılır pencerede kullanılır */
+function regionStats(i) {
+  const r = REGIONS[i], s = regionSeats(G, i), n = nPlayers();
+  const past = G.elections.slice(-4);
+  const extra = p => (ctrl(G, 'sendika') === p && r.grup === 'sanayi' && (G.inf[p][i] || G.org[p][i]) ? 1 : 0) + G.bonus[p][i];
+  return `<h2>${r.name}</h2><p>${r.seats} sandalye · ${r.grup === 'sanayi' ? 'sanayi' : 'kırsal'} bölge · Önde: <b>${leadName(i)}</b></p>
+  <table><tr><th>Parti</th><th class="num">Nüfuz</th><th class="num">Teşkilat</th><th class="num">Ek güç</th><th class="num">Güç</th><th class="num">Bugün</th><th class="num">${past.length ? past.map(e => e.year).join(' · ') : 'Son seçim'}</th></tr>
+  ${all().map(p => `<tr><td class="t${p}">${logo(team(G, p))} <b>${esc(G.names[p])}</b></td><td class="num">${G.inf[p][i]}/8</td><td class="num">${G.org[p][i] ? '★' : '—'}</td><td class="num">${extra(p) ? '+' + extra(p) : '—'}</td><td class="num"><b>${strength(G, p, i)}</b></td><td class="num">${s[p]}</td><td class="num">${past.map(e => e.rows[i].seats[p]).join(' · ') || '—'}</td></tr>`).join('')}
+  <tr><td>Küçük partiler</td><td></td><td></td><td></td><td></td><td class="num">${s[n]}</td><td class="num">${past.map(e => e.rows[i].seats[n]).join(' · ') || '—'}</td></tr></table>
+  <p class="mute">Bugün: seçim şimdi olsa alınacak sandalye. Yıl sütunu: geçmiş seçimlerde bu bölgeden alınan sandalye.</p>`;
+}
+function regionPanel() {
+  const i = REGIONS.findIndex(r => r.id === ui.region);
+  if (i >= 0) return regionStats(i);
+  return `<h2>Bölgeler</h2><table><tr><th>Bölge</th><th class="num">Sandalye</th><th>Önde</th>${all().map(p => `<th class="num t${p}">${logo(team(G, p))}</th>`).join('')}</tr>
+  ${REGIONS.map((r, k) => { const s = regionSeats(G, k); return `<tr class="pick" data-a="region" data-v="${r.id}"><td>${r.name}</td><td class="num">${r.seats}</td><td>${leadName(k)}</td>${all().map(p => `<td class="num">${s[p]}</td>`).join('')}</tr>`; }).join('')}</table>
+  <p class="mute">Haritada bir bölgeye tıkla; statları burada görünür. Parti sütunları: bugün seçim olsa alınacak sandalye.</p>`;
+}
+
+/* darbe tuşu ve şartları */
+function coupHtml() {
+  if (G.phase !== 'turn' || G.bots[current(G)]) return '';
+  const p = current(G), need = coupNeeds(G, p), ready = need.every(x => x.ok);
+  return `<div class="coupbox ${ready ? 'ready' : ''}"><button data-a="coupGo" ${ready ? '' : 'disabled'}>🎖️ Darbe Yap</button>
+  <ul>${need.map(x => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✅' : '✖️'} ${x.text} <b>(${x.now})</b></li>`).join('')}</ul></div>`;
+}
+function newsHtml() {
+  return `<div class="box news"><b>📰 Son gelişmeler</b>${G.log.slice(-7).reverse().map(l => `<p>${esc(l.t)}</p>`).join('') || '<p>Henüz bir şey olmadı.</p>'}</div>`;
+}
+
+function instHtml() {
+  const two = nPlayers() === 2;
+  return `<div class="insts">${INSTS.map(i => {
+    const { p, v } = G.inst[i.id], c = ctrl(G, i.id);
+    let body;
+    const pct = v * STEP;
+    if (two) {
+      const cells = [];
+      for (let k = -INST_MAX; k <= INST_MAX; k++) cells.push(`<i class="${k === 0 ? 'z' : p === 0 && k < 0 && k >= -v ? 'a0' : p === 1 && k > 0 && k <= v ? 'a1' : ''}"></i>`);
+      body = `<span class="hold two"><span class="track">${cells.join('')}</span><small class="${p == null ? '' : 't' + p}">${p == null ? '—' : '%' + pct}</small></span>`;
+    } else {
+      body = `<span class="hold"><span class="track t4">${[1, 2, 3, 4].map(k => `<i class="${p != null && k <= v ? 'a' + p : ''}"></i>`).join('')}</span><small>${p == null ? 'tarafsız' : '%' + pct + ' ' + esc(G.names[p])}</small></span>`;
+    }
+    return `<button class="inst ${c != null ? 'c' + c : ''} ${targetState('inst', i.id)}" data-a="inst" data-v="${i.id}" aria-label="${i.name}: ${p == null ? 'tarafsız' : '%' + pct + ' ' + esc(G.names[p])}"><span>${i.icon} ${i.name}</span>${body}</button>`;
+  }).join('')}</div>`;
+}
+
+const ACT_NAMES = { miting: 'Miting', karalama: 'Karalama', teskilat: 'Teşkilat', kurum: 'Kurum', yatirim: 'Yatırım', kadro: 'Kadrolaşma' };
+function hintHtml() {
+  const s = ui.sel;
+  if (!s) return '';
+  let text, extra = '';
+  if (s.type === 'kart') {
+    const c = CARD_BY_ID[G.hands[current(G)][s.h]];
+    text = `<b>${c.name}${s.vi != null ? ' → ' + esc(G.names[s.vi]) : ''}:</b> bölge seç (${s.t.length + 1}/${c.pick.length})`;
+    if (c.pick[s.t.length].optional) extra = '<button class="small" data-a="playNow">Bu kadar yeter</button>';
+  } else text = `<b>${ACT_NAMES[s.type]}:</b> ${s.type === 'kurum' || s.type === 'kadro' ? 'aşağıdan bir kurum seç' : 'haritadan bir bölge seç'}`;
+  return `<div class="hint"><span>${text}</span>${extra}<button class="small" data-a="cancel">Vazgeç</button></div>`;
+}
+function dockHtml() {
+  const p = current(G), gv = isGov(p);
+  if (G.bots[p]) return botDock(p);
+  const b = (type, label, sub, dis) => `<button data-a="action" data-v="${type}" class="${ui.sel && ui.sel.type === type ? 'sel' : ''} ${dis ? 'off' : ''}">${label}<small>${sub}</small></button>`;
+  const decreeOff = G.turn.decree;
+  return `<div class="dock">${hintHtml()}
+  <div class="row" style="margin-bottom:6px"><span class="grow">${logo(team(G, p))} <b class="t${p}">${esc(G.names[p])}</b> · Hamle <span class="ap t${p}">${'●'.repeat(G.ap)}${'○'.repeat(Math.max(0, 3 - G.ap))}</span></span>
+  <button class="small" data-a="undo" ${ui.undo.length ? '' : 'disabled'}>↶ Geri Al</button><button class="small primary" data-a="end">Turu Bitir ▶</button></div>
+  <div class="acts">
+  ${b('miting', '📣 Miting', '1 puan', G.ap < 1)}
+  ${b('karalama', '🗯️ Karalama', '1 puan', G.ap < 1)}
+  ${b('teskilat', '★ Teşkilat', '2 puan', G.ap < 2)}
+  ${b('kurum', '🏛️ Kurum', '1 puan', G.ap < 1)}
+  ${b('uzlasma', '🤝 Uzlaşma', 'gerilim −2', G.ap < 1 || G.turn.calm || !G.tension)}
+  <button data-a="ov" data-v="cards" class="${ui.sel && ui.sel.type === 'kart' ? 'sel' : ''}">🂠 Kartlar (${G.hands[p].length})<small>1 puan</small></button>
+  ${b('yatirim', '🏗️ Yatırım', gv ? 'icraat · bedava' : 'hükümete özel', !gv || decreeOff)}
+  ${b('kadro', '🗂️ Kadrolaşma', gv ? 'icraat · bedava' : 'hükümete özel', !gv || decreeOff)}
+  </div></div>`;
+}
+function botDock(p) {
+  return `<div class="dock"><div class="row"><span class="grow"><b class="t${p}">${esc(G.names[p])}</b> oynuyor… <span class="ap t${p}">${'●'.repeat(G.ap)}${'○'.repeat(Math.max(0, 3 - G.ap))}</span></span>
+  <button class="small ${ui.fast ? 'sel' : ''}" data-a="fast">⏩ Hızlı</button></div>
+  <p class="botmsg">${ui.botMsg ? esc(ui.botMsg) : 'Düşünüyor…'}</p></div>`;
+}
+function vBoard() {
+  const playing = G.phase === 'turn';
+  const sc = scoresHtml(playing ? current(G) : null), dock = playing ? dockHtml() : '', mode = layout();
+  if (mode === 'wide') return `${headerHtml()}<div class="board"><aside class="side">${sc}${meters()}${newsHtml()}</aside>
+    <section class="mid">${geoHtml()}<div class="panel">${regionPanel()}</div></section>
+    <aside class="side">${dock}${coupHtml()}${instHtml()}</aside></div>`;
+  return `${headerHtml()}${sc}${meters()}${mode === 'mid' ? geoHtml() : mapHtml()}${instHtml()}${coupHtml()}${dock}`;
+}
+
+function vVeil() {
+  const p = current(G), t = team(G, p), resumed = G.phase === 'turn', solo = humans().length === 1;
+  const seen = (G.seen || [])[p] || 0;
+  const news = G.log.filter(l => l.n > seen).slice(-10).reverse();
+  return `<div class="veil"><div class="big">${logo(t, 'xl')}</div><h2>${solo ? 'Sıra sende: ' : 'Sıra: '}${pn(p)}</h2>
+  <p>${t.name} · ${periodLabel(G)} · Tur ${G.round + 1}/2</p>
+  <p class="mute">${resumed ? 'Kaldığın yerden devam.' : solo ? '' : 'Cihazı bu oyuncuya ver. Diğerleri ekrana bakmasın.'}</p>
+  <button class="block primary" data-a="ready">Hazırım ▶</button>
+  ${news.length ? `<div class="box news"><b>Senden sonra olanlar</b>${news.map(l => `<p>${esc(l.t)}</p>`).join('')}</div>` : ''}
+  <button class="block" data-a="ov" data-v="menu">☰ Menü</button></div>`;
+}
+
+function hemicycle(total) {
+  const radii = [52, 68, 84, 100];
+  const pts = [];
+  const counts = [8, 10, 12, 15];
+  counts.forEach((n, k) => { for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; pts.push({ a, x: 110 + radii[k] * Math.cos(a), y: 108 - radii[k] * Math.sin(a) }); } });
+  pts.sort((m, n) => n.a - m.a);
+  const order = seatOrder();
+  const cols = [].concat(...order.map(i => Array(total[i]).fill(seatColor(i))));
+  const nums = order.map(i => total[i]).join(' · ');
+  return `<svg class="hemi" viewBox="0 0 220 116" role="img" aria-label="Meclis: ${nums}">${pts.map((q, i) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="6" style="fill:${cols[i]};stroke:var(--edge)" stroke-width=".8"/>`).join('')}${nPlayers() === 2 ? `<text x="110" y="110" text-anchor="middle" font-family="Georgia" font-size="17" font-weight="bold" style="fill:var(--ink)">${nums}</text>` : ''}</svg>`;
+}
+/* 3–4 partide toplamlar meclis çiziminin altındaki açıklamada yazar */
+const legend = total => `<p class="center mute">${all().map(p => `<span class="t${p}">● ${esc(G.names[p])}${nPlayers() > 2 ? ' <b>' + total[p] + '</b>' : ''}</span>`).join(' &nbsp; ')} &nbsp; <span style="color:var(--other)">● Küçük partiler${nPlayers() > 2 ? ' <b>' + total[nPlayers()] + '</b>' : ''}</span></p>`;
+
+function noticeHtml(n) {
+  if (n.type === 'event') {
+    const ev = EVENT_BY_ID[n.id];
+    let body = `<div class="paperhead"><div class="yr">OLAY · ${ev.year}</div><h2>${ev.title}</h2></div><p>${ev.text}</p>`;
+    if (n.pending) {
+      body += `<p><b>Karar: ${pn(n.chooser)}</b></p>`;
+      body += G.bots[n.chooser]
+        ? `<ul class="effects">${ev.choices.map(c => `<li>${c.label}<br><span class="mute">${describeOps(G, c.ops).join(' · ')}</span></li>`).join('')}</ul><p class="center">🤖 Bilgisayar karar veriyor…</p>`
+        : ev.choices.map((c, i) => `<button class="block" data-a="choose" data-v="${i}">${c.label}<br><span class="mute">${describeOps(G, c.ops).join(' · ')}</span></button>`).join('');
+    } else {
+      if (ev.choices) body += `<p><b>${pn(n.chooser)}</b>: “${ev.choices[n.picked].label}”</p>`;
+      body += `<ul class="effects">${n.lines.length ? n.lines.map(l => `<li>${esc(l)}</li>`).join('') : '<li>Bu kez kimse etkilenmedi.</li>'}</ul>
+      <button class="block primary" data-a="ack">Devam</button>`;
+    }
+    return { cls: '', body };
+  }
+  if (n.type === 'coup') {
+    return { cls: 'coup', body: `<div class="paperhead"><div class="yr">SON DAKİKA</div><h2>🎖️ ${n.by != null ? 'Darbe!' : 'Ordu yönetime el koydu'}</h2></div>
+    <p>${n.by != null ? `<b>${esc(G.names[n.by])}</b> ordu ve üniversitelerin desteğiyle darbe yaptı.` : 'Gerilim kontrolden çıktı.'} (${n.n}. müdahale)</p><ul class="effects">${n.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul><button class="block" data-a="ack">Devam</button>` };
+  }
+  if (n.type === 'coalition') return coalitionHtml(n);
+  const e = G.elections[n.idx];
+  const head = !e.done ? 'Kimse çoğunluğu alamadı!'
+    : e.winner == null ? 'Sonuç: berabere'
+    : esc(G.names[e.winner]) + (e.coalition ? (e.minority && nPlayers() > 2 ? ' azınlık hükümeti' : ' koalisyonu') : ' iktidarda');
+  const last = G.over || G.period >= G.last;
+  return { cls: '', body: `<div class="paperhead"><div class="yr">GENEL SEÇİM · ${e.year}</div><h2>${head}</h2></div>
+  ${hemicycle(e.total)}${legend(e.total)}
+  <p class="mute">Kalın sayı sandalye, küçük sayı seçim gücü.</p>
+  <table><tr><th>Bölge</th>${all().map(p => `<th class="num t${p}">${logo(team(G, p))}</th>`).join('')}<th class="num">Diğer</th></tr>
+  ${e.rows.map((x, i) => `<tr><td>${REGIONS[i].name}</td>${all().map(p => `<td class="num t${p}"><b>${x.seats[p]}</b> <small>(${x.s[p]})</small></td>`).join('')}<td class="num">${x.seats[nPlayers()]}</td></tr>`).join('')}</table>
+  <ul class="effects">${e.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+  <button class="block primary" data-a="ack">${!e.done ? 'Koalisyon görüşmeleri' : last ? 'Sonuçları gör' : 'Sonraki döneme geç'}</button>` };
+}
+
+function coalitionHtml(n) {
+  const rec = G.elections[n.idx], d = decider(G);
+  let body = `<div class="paperhead"><div class="yr">ANKARA · ${rec.year}</div><h2>Koalisyon pazarlığı</h2></div>
+  <p class="center">${all().map(p => `<b class="chip" style="background:var(--p${p})">${logo(team(G, p))} ${rec.total[p]}</b>`).join(' ')}<br><span class="mute">Çoğunluk için ${MAJORITY} sandalye gerekir.</span></p>
+  ${n.history.length ? `<ul class="effects">${n.history.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}`;
+  if (n.stage === 'done') {
+    body += `<ul class="effects">${rec.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+    <button class="block primary" data-a="ack">${G.over || G.period >= G.last ? 'Sonuçları gör' : 'Devam'}</button>`;
+  } else if (n.stage === 'propose') {
+    body += `<p><b>Hükümet kurma görevi: ${pn(d)}</b></p>`;
+    if (G.bots[d]) body += '<p class="center">🤖 Bilgisayar düşünüyor…</p>';
+    else body += coalitionOptions(G, rec, d).map((s, i) => `<button class="block" data-a="coal" data-v="${i}">${s.map(p => logo(team(G, p)) + ' ' + esc(G.names[p])).join(' + ')} ile kur<br><span class="mute">Toplam ${s.reduce((a, p) => a + rec.total[p], rec.total[d])} sandalye · sen +2, ${s.length > 1 ? 'ortaklar' : 'ortak'} +1</span></button>`).join('')
+      + '<button class="block" data-a="coal" data-v="-1">Teklif yapma (görevi devret)</button>';
+  } else {
+    const f = n.list[n.k];
+    body += `<p><b>${pn(d)}, ${pn(f)} seni koalisyona çağırıyor.</b></p>`;
+    if (G.bots[d]) body += '<p class="center">🤖 Bilgisayar düşünüyor…</p>';
+    else body += `<p class="mute">Kabul edersen: sen +1 prestij ve icraat hakkı, ${esc(G.names[f])} +2, gerilim +1. Reddedersen görev sıradaki partiye geçer; kimse kuramazsa en büyük parti azınlık hükümeti kurar (+1, gerilim +2).</p>
+    <button class="block primary" data-a="coal" data-v="1">Kabul et</button><button class="block" data-a="coal" data-v="0">Reddet</button>`;
+  }
+  return { cls: '', body };
+}
+
+function vOver() {
+  const w = G.winner, rank = all().sort((a, b) => G.prestige[b] - G.prestige[a] || lastTotal(b) - lastTotal(a) || a - b);
+  const tie = w != null && G.prestige[rank[0]] === G.prestige[rank[1]];
+  return `<div class="hero"><div style="font-size:58px">${w == null ? '🤝' : logo(team(G, w), 'xl')}</div>
+  <h2>${w == null ? 'Berabere!' : `${pn(w)} kazandı!`}</h2><p>${esc(G.endReason)}</p>${tie ? '<p class="mute">Prestij eşit: son seçimde daha çok sandalye alan kazandı.</p>' : ''}</div>
+  <div class="box"><table><tr><th>Sıra</th><th>Parti</th><th class="num">Kurum puanı</th><th class="num">Prestij</th></tr>
+  ${rank.map((p, i) => `<tr><td>${i + 1}.</td><td class="t${p}">${logo(team(G, p))} ${esc(G.names[p])}</td><td class="num">+${G.finalBonus ? G.finalBonus[p] : 0}</td><td class="num"><b>${G.prestige[p]}</b></td></tr>`).join('')}</table>
+  <p class="mute">Kurum puanı toplam prestije dahildir.</p></div>
+  <div class="box"><h3 style="margin-top:0">Seçim tarihçesi</h3><table><tr><th>Yıl</th>${all().map(p => `<th class="num t${p}">${logo(team(G, p))}</th>`).join('')}<th class="num">Diğer</th><th>Hükümet</th></tr>
+  ${G.elections.map(e => `<tr><td>${e.year}</td>${all().map(p => `<td class="num">${e.total[p]}</td>`).join('')}<td class="num">${e.total[nPlayers()]}</td><td>${e.gov.length ? e.gov.map(p => logo(team(G, p))).join(' ') : '—'}</td></tr>`).join('') || `<tr><td colspan="${nPlayers() + 3}">Seçim yapılamadı.</td></tr>`}</table></div>
+  ${G.mode === 'tam' && G.period >= 8 ? '<p class="mute">Gerçek tarihte bu dönem, 12 Eylül 1980 askerî darbesiyle kapandı.</p>' : ''}
+  <button class="block primary" data-a="rematch">Rövanş (aynı oyuncular)</button>
+  <button class="block" data-a="ov" data-v="log">📰 Gazete arşivi</button>
+  <button class="block" data-a="menu">Ana Menü</button>`;
+}
+function lastTotal(p) { const e = G.elections[G.elections.length - 1]; return e ? e.total[p] : 0; }
+
+/* ---- oyuncunun açtığı pencereler ---- */
+function overlayHtml() {
+  const close = '<button class="block primary" data-a="close">Kapat</button>';
+  if (overlay.k === 'menu') return `<h2>Menü</h2>
+    <button class="block" data-a="close">▶ Oyuna dön</button>
+    <button class="block" data-a="ov" data-v="saves">💾 Kaydet / Yükle</button>
+    <button class="block" data-a="ov" data-v="help">📖 Nasıl Oynanır</button>
+    <button class="block" data-a="ov" data-v="log">📰 Gazete (geçmiş)</button>
+    <button class="block" data-a="ov" data-v="settings">⚙️ Ayarlar</button>
+    <button class="block" data-a="menu">🏠 Ana Menü</button><p class="mute center">Oyun otomatik kaydedildi.</p>`;
+  if (overlay.k === 'settings') {
+    const opt = (a, v, on, label) => `<button class="grow ${on ? 'sel' : ''}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+    const th = pref.theme || 'light';
+    return `<h2>⚙️ Ayarlar</h2><label>Görünüm</label><div class="row">${opt('theme', 'light', th === 'light', '☀️ Açık')}${opt('theme', 'dark', th === 'dark', '🌙 Koyu')}${opt('theme', 'auto', th === 'auto', '🖥️ Cihaza göre')}</div>
+    <label>Bilgisayar zorluğu</label>${levelRow(screen === 'game' && G ? G.level || 'orta' : pref.level || 'orta')}
+    <label>Arka plan müziği</label><div class="row">${opt('music', 'on', !!pref.music, '🎵 Açık')}${opt('music', 'off', !pref.music, '🔕 Kapalı')}</div>
+    <label for="vol">Müzik sesi</label><input id="vol" type="range" min="10" max="100" step="5" value="${Math.round(pref.vol * 100)}" ${pref.music ? '' : 'disabled'}>
+    <label>Ses efektleri</label><div class="row">${opt('sound', 'on', !!pref.sound, '🔊 Açık')}${opt('sound', 'off', !pref.sound, '🔇 Kapalı')}</div>${close}`;
+  }
+  if (overlay.k === 'log') return `<h2>📰 Gazete</h2>${G.log.slice().reverse().map(l => `<p><b class="serif">${l.y}</b> — ${esc(l.t)}</p>`).join('')}${close}`;
+  if (overlay.k === 'help') return `<h2>Nasıl Oynanır?</h2>${howBody(ui.tab)}${close}`;
+  if (overlay.k === 'saves') return `<h2>Kaydet / Yükle</h2>${savesBody()}${close}`;
+  if (overlay.k === 'confirm') return `<p>${overlay.text}</p><div class="row end"><button data-a="close">Vazgeç</button><button class="primary" data-a="yes">Evet</button></div>`;
+  if (overlay.k === 'info') return `${overlay.body}${close}`;
+  if (overlay.k === 'victim') return `<h2>Kimi hedef alacaksın?</h2>${overlay.body}<button class="block" data-a="close">Vazgeç</button>`;
+  if (overlay.k === 'cards') {
+    const p = current(G);
+    if (G.phase !== 'turn' || G.bots[p]) return close;
+    const list = cardsOf(p).map((c, h) => {
+      const err = whyNot(G, { type: 'kart', h });
+      return `<div class="card"><b>${c.name}</b>${c.rol ? ` <span class="badge">${c.rol === 'gov' ? 'hükümet' : 'muhalefet'}</span>` : ''}<p>${c.text}</p>
+      ${err ? `<p class="mute">⛔ ${err}</p>` : ''}<div class="row"><button class="small primary" data-a="play" data-v="${h}" ${err ? 'disabled' : ''}>Oyna (1 puan)</button><button class="small" data-a="discard" data-v="${h}">At</button></div></div>`;
+    }).join('');
+    const d = G.turn.drawn || [];
+    return `<h2>Koz kartların</h2>${d.length ? `<p class="mute">Bu tur çektiğin: ${d.map(id => CARD_BY_ID[id].name).join(', ')}</p>` : ''}${list ? `<div class="cardgrid">${list}</div>` : '<p>Elinde kart yok.</p>'}${close}`;
+  }
+  return '';
+}
+
+/* ---- çizim ---- */
+function render() {
+  applyColors();
+  let html = '', modal = null;
+  if (screen === 'menu') html = vMenu();
+  else if (screen === 'new') html = vNew();
+  else if (screen === 'how') html = vHow();
+  else if (screen === 'saves') html = vSaves();
+  else if (screen === 'game') {
+    if (G.phase === 'over') html = vOver();
+    else if (!botTurn() && (G.phase === 'handoff' || (G.phase === 'turn' && ui.veil))) html = vVeil();
+    else html = vBoard();
+    if (G.phase === 'notice' && G.queue.length) modal = noticeHtml(G.queue[0]);
+  }
+  if (overlay) modal = { cls: overlay.k === 'cards' ? 'big' : '', body: overlayHtml() };
+  $app.innerHTML = html;
+  fit();
+  $app.className = screen === 'game' && html.includes('class="board"') ? 'wide' : '';
+  const old = $modal.firstElementChild;
+  const key = modal ? modal.cls + modal.body.slice(0, 120) : '';
+  const scroll = old && $modal.dataset.key === key ? old.scrollTop : 0;
+  $modal.innerHTML = modal ? `<div class="sheet ${modal.cls}" role="dialog" aria-modal="true">${modal.body}</div>` : '';
+  $modal.dataset.key = key;
+  if (modal) $modal.firstElementChild.scrollTop = scroll;
+  schedule();
+}
+
+/* ---- bilgisayar rakip ---- */
+let botT = null;
+function botWaiting() {
+  if (screen !== 'game' || !G || overlay) return false;
+  if (G.phase === 'notice') { const d = decider(G); return d != null && G.bots[d]; }
+  return botTurn();
+}
+function schedule() {
+  clearTimeout(botT);
+  if (!botWaiting()) return;
+  const slow = G.phase === 'notice' ? 1300 : G.phase === 'handoff' ? 500 : 800;
+  botT = setTimeout(botStep, ui.fast ? 60 : slow);
+}
+function botStep() {
+  if (!botWaiting()) return;
+  if (G.phase === 'notice') { botDecide(G); autosave(); sfx.tap(); }
+  else if (G.phase === 'handoff') { startTurn(G); ui.veil = false; ui.botMsg = ''; autosave(); window.scrollTo(0, 0); }
+  else {
+    const a = botAction(G), res = a && act(G, a);
+    if (res && res.ok) { ui.botMsg = res.msg; sfx.move(); }
+    else { ui.botMsg = ''; endTurn(G); window.scrollTo(0, 0); }
+    autosave();
+    if (G.phase === 'notice') noticeSound();
+  }
+  render();
+}
+
+/* ================= eylemler ================= */
+function ask(text, fn) { overlay = { k: 'confirm', text, fn }; render(); }
+
+function startGame() {
+  const n = pref.count, seats = Array.from({ length: n }, (_, i) => i);
+  if (seats.every(i => pref.bots[i])) { sfx.bad(); return toast('En az bir koltukta insan oyuncu olmalı.'); }
+  const go = () => {
+    const teams = pref.teams.slice(0, n), bots = pref.bots.slice(0, n);
+    const names = seats.map(i => bots[i] ? '🤖 ' + TEAMS[teams[i]].short : pref.names[i].trim() || TEAMS[teams[i]].short);
+    G = newGame({ names, teams, bots, mode: pref.mode, level: pref.level || 'orta', seed: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0 });
+    ui.sel = null; ui.undo = []; ui.veil = false; ui.botMsg = ''; ui.region = null; overlay = null; screen = 'game';
+    autosave(); sfx.event(); render(); window.scrollTo(0, 0);
+  };
+  const a = store.get(AUTO);
+  if (validSave(a) && !a.G.over) ask('Devam eden bir oyun var. Yeni oyun otomatik kaydın üzerine yazılacak (kayıt yuvaları silinmez). Başlansın mı?', go);
+  else go();
+}
+
+function readNames() {
+  [0, 1, 2, 3].forEach(i => { const el = document.getElementById('nm' + i); if (el) pref.names[i] = el.value; });
+  store.set(PREF, pref);
+}
+/* bir parti iki koltukta olamaz: seçilen parti başkasındaysa yer değiştirirler */
+function setTeam(seat, k) {
+  readNames();
+  const other = pref.teams.indexOf(k);
+  if (other >= 0 && other !== seat) pref.teams[other] = pref.teams[seat];
+  pref.teams[seat] = k;
+  /* haritada karışmasın: aynı renkteki başka koltuk, boşta bir renge geçer (aynı gruptan) */
+  pref.teams.forEach((v, i) => {
+    if (i === seat || TEAMS[v].ton !== TEAMS[k].ton) return;
+    const used = pref.teams.filter((_, j) => j !== i).map(x => TEAMS[x].ton);
+    const free = TEAMS.findIndex(t => !!t.year === !!TEAMS[v].year && !used.includes(t.ton));
+    pref.teams[i] = free;
+  });
+  store.set(PREF, pref); render();
+}
+
+function noticeSound() {
+  const n = G.queue[0];
+  if (!n) return;
+  if (n.type === 'coup') sfx.coup(); else if (n.type === 'election') sfx.elect(); else sfx.event();
+}
+
+function perform(a) {
+  const before = JSON.stringify(G), p = current(G);
+  const card = a.type === 'kart' ? CARD_BY_ID[G.hands[p][a.h]] : null;
+  const res = act(G, a);
+  if (!res.ok) { sfx.bad(); toast(res.err); return; }
+  /* kart çektiren hamleler ve darbe geri alınamaz */
+  if ((card && card.ops.some(o => o[0] === 'card' || String(o[2]).startsWith('rand'))) || G.queue.length) ui.undo = [];
+  else ui.undo.push(before);
+  ui.sel = null; overlay = null;
+  autosave();
+  if (G.queue.length) noticeSound(); else sfx.move();
+  toast(res.msg);
+  render();
+}
+
+function pickTarget(kind, id) {
+  const s = ui.sel;
+  if (s.type === 'kart') {
+    if (kind !== 'region') return toast('Bu kart için haritadan bölge seç.');
+    const c = CARD_BY_ID[G.hands[current(G)][s.h]];
+    if (!validTargets(G, c, s.t.length, s.t, s.vi).includes(id)) { sfx.bad(); return toast('Bu bölge bu kart için uygun değil.'); }
+    s.t.push(id);
+    const next = s.t.length;
+    if (next >= c.pick.length || (c.pick[next].optional && !validTargets(G, c, next, s.t, s.vi).length)) return perform({ type: 'kart', h: s.h, t: s.t, vi: s.vi });
+    if (!validTargets(G, c, next, s.t, s.vi).length) { ui.sel = null; toast('İkinci hedef için uygun bölge yok, kart oynanmadı.'); }
+    else sfx.tap();
+    return render();
+  }
+  const wantsInst = s.type === 'kurum' || s.type === 'kadro';
+  if ((kind === 'inst') !== wantsInst) return toast(wantsInst ? 'Aşağıdan bir kurum seç.' : 'Haritadan bir bölge seç.');
+  if (s.type === 'karalama' && nPlayers() > 2) return pickVictim(id);
+  perform(kind === 'inst' ? { type: s.type, i: id } : { type: s.type, r: id });
+}
+
+/* karalamada hedef parti: tek uygun rakip varsa sormadan seçilir */
+function pickVictim(r) {
+  const p = current(G), i = REGIONS.findIndex(x => x.id === r);
+  const list = all().filter(o => o !== p);
+  const ok = list.filter(o => !whyNot(G, { type: 'karalama', r, vi: o }));
+  if (!ok.length) { sfx.bad(); return toast(whyNot(G, { type: 'karalama', r }) || 'Burada hedef alınabilecek parti yok.'); }
+  if (ok.length === 1) return perform({ type: 'karalama', r, vi: ok[0] });
+  overlay = { k: 'victim', body: `<p>${REGIONS[i].name}: −nüfuz uygulanacak partiyi seç.</p>${list.map(o => `<button class="block" data-a="victim" data-v="${o}" ${ok.includes(o) ? '' : 'disabled'}>${logo(team(G, o))} ${esc(G.names[o])} · nüfuz ${G.inf[o][i]}</button>`).join('')}` };
+  ui.pendingR = r; render();
+}
+
+function regionInfo(id) {
+  overlay = { k: 'info', body: regionStats(REGIONS.findIndex(r => r.id === id)) };
+  render();
+}
+function instInfo(id) {
+  const i = INSTS.find(x => x.id === id), { p, v } = G.inst[id];
+  overlay = { k: 'info', body: `<h2>${i.icon} ${i.name}</h2><p>${p == null ? 'Şu an tarafsız.' : `%${v * STEP} ${pn(p)} destekçisi.`}</p><p><b>Yanındaysa (%50 ve üstü):</b> ${i.power}</p>` };
+  render();
+}
+
+const H = {
+  go(v) {
+    if (screen === 'new') readNames();
+    screen = v; ui.pre = false; ui.code = ''; overlay = null; render(); window.scrollTo(0, 0);
+  },
+  menu() { screen = 'menu'; overlay = null; ui.sel = null; ui.code = ''; render(); window.scrollTo(0, 0); },
+  howto() { ui.back = 'menu'; ui.tab = 0; ui.pre = false; screen = 'how'; render(); window.scrollTo(0, 0); },
+  prestart() { readNames(); ui.back = 'new'; ui.tab = 0; ui.pre = true; screen = 'how'; render(); window.scrollTo(0, 0); },
+  tab(v) { ui.tab = Math.max(0, Math.min(HOW.length - 1, +v)); render(); const b = document.querySelector('.tabs .sel'); if (b) b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - 60; },
+  sound(v) { pref.sound = v === 'on'; store.set(PREF, pref); sfx.tap(); render(); },
+  level(v) {
+    if (screen === 'new') readNames();
+    pref.level = v; store.set(PREF, pref);
+    if (screen === 'game' && G) { G.level = v; autosave(); }
+    sfx.tap(); render();
+  },
+  music(v) { if (screen === 'new') readNames(); pref.music = v === 'toggle' ? !pref.music : v === 'on'; store.set(PREF, pref); render(); },
+  theme(v) { if (screen === 'new') readNames(); pref.theme = v; store.set(PREF, pref); sfx.tap(); render(); },
+  count(v) { readNames(); pref.count = +v; store.set(PREF, pref); render(); },
+  bot(v) { readNames(); pref.bots[+v] = !pref.bots[+v]; store.set(PREF, pref); sfx.tap(); render(); },
+  mode(v) { readNames(); pref.mode = v; store.set(PREF, pref); render(); },
+  fast() { ui.fast = !ui.fast; render(); },
+  coal(v) {
+    coalitionMove(G, +v); autosave();
+    if (G.queue.length > 1) noticeSound(); else sfx.tap();
+    render();
+  },
+  victim(v) { overlay = null; perform({ type: 'karalama', r: ui.pendingR, vi: +v }); },
+  start() { if (screen === 'new') readNames(); startGame(); },
+  rematch() {
+    pref.count = G.names.length; pref.mode = G.mode; pref.level = G.level || 'orta';
+    G.names.forEach((n, i) => {
+      const other = pref.teams.indexOf(G.teams[i]);
+      if (other >= 0 && other !== i) pref.teams[other] = pref.teams[i];
+      pref.teams[i] = G.teams[i]; pref.bots[i] = G.bots[i]; if (!G.bots[i]) pref.names[i] = n;
+    });
+    store.set(PREF, pref); startGame();
+  },
+  resume() { const a = store.get(AUTO); if (validSave(a)) loadGame(a); },
+  choose(v) { choose(G, +v); autosave(); if (G.queue.length > 1) noticeSound(); else sfx.tap(); render(); },
+  ack() {
+    ackNotice(G); autosave(); sfx.tap();
+    if (G.phase === 'notice') noticeSound();
+    render(); if (G.phase !== 'turn') window.scrollTo(0, 0);
+  },
+  ready() {
+    if (G.phase === 'handoff') { startTurn(G); ui.undo = []; }
+    ui.veil = false; ui.sel = null; autosave(); sfx.tap();
+    const d = (G.turn.drawn || []).map(id => CARD_BY_ID[id].name);
+    render(); window.scrollTo(0, 0);
+    if (d.length) toast('Çektiğin kart: ' + d.join(', '));
+  },
+  action(v) {
+    if (v === 'uzlasma') return perform({ type: v });
+    if (ui.sel && ui.sel.type === v) { ui.sel = null; return render(); }
+    const err = whyNot(G, { type: v });
+    if (err) { sfx.bad(); return toast(err); }
+    ui.sel = { type: v }; sfx.tap(); render();
+    if (layout() === 'wide') return;
+    if (v === 'kurum' || v === 'kadro') { const el = document.querySelector('.insts'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    else { const el = document.querySelector('.map, .geo'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  },
+  cancel() { ui.sel = null; render(); },
+  region(v) {
+    ui.region = v;
+    if (ui.sel && G.phase === 'turn') pickTarget('region', v);
+    else if (layout() === 'wide') { sfx.tap(); render(); }
+    else regionInfo(v);
+  },
+  coupGo() {
+    const err = whyNot(G, { type: 'darbe' });
+    if (err) { sfx.bad(); return toast(err); }
+    ask(`Darbe yapılsın mı? Hükümet sana geçer (+${COUP_PP} prestij), <b>senin nüfuzun her bölgede yarıya iner</b>, rakipler de nüfuz kaybeder, ordu tarafsızlaşır, gerilim ${COUP_TENSION} olur. Bu hamle geri alınamaz.${G.coups + 1 >= COUP_LIMIT ? ' <b>Bu üçüncü müdahale: oyun biter ve prestiji yüksek olan kazanır.</b>' : ''}`, () => { ui.sel = null; perform({ type: 'darbe' }); });
+  },
+  inst(v) { if (ui.sel && G.phase === 'turn') pickTarget('inst', v); else instInfo(v); },
+  play(v) {
+    const h = +v, c = CARD_BY_ID[G.hands[current(G)][h]];
+    if (needsVictim(c) && victims(G, c).length > 1) {
+      const need = c.pick.filter(x => !x.optional).length;
+      overlay = { k: 'victim', body: `<p>“${c.name}” hangi partiye karşı?</p>${victims(G, c).map(o => {
+        const ok = !need || validTargets(G, c, 0, [], o).length >= need;
+        return `<button class="block" data-a="cardVictim" data-v="${h},${o}" ${ok ? '' : 'disabled'}>${logo(team(G, o))} ${esc(G.names[o])}</button>`;
+      }).join('')}` };
+      return render();
+    }
+    this.startCard(h, needsVictim(c) ? victims(G, c)[0] : null);
+  },
+  cardVictim(v) { const [h, vi] = v.split(',').map(Number); H.startCard(h, vi); },
+  startCard(h, vi) {
+    const c = CARD_BY_ID[G.hands[current(G)][h]];
+    if (!c.pick.length) return perform({ type: 'kart', h, t: [], vi });
+    overlay = null; ui.sel = { type: 'kart', h, t: [], vi }; render();
+    const el = document.querySelector('.map, .geo'); if (el && layout() !== 'wide') el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+  playNow() { perform({ type: 'kart', h: ui.sel.h, t: ui.sel.t, vi: ui.sel.vi }); },
+  discard(v) {
+    const id = G.hands[current(G)][+v];
+    ask(`“${CARD_BY_ID[id].name}” kartı atılsın mı?`, () => { ui.sel = null; perform({ type: 'at', h: +v }); overlay = { k: 'cards' }; render(); });
+  },
+  undo() {
+    if (!ui.undo.length) return;
+    G = JSON.parse(ui.undo.pop()); ui.sel = null; autosave(); sfx.tap(); toast('Hamle geri alındı.'); render();
+  },
+  end() {
+    const go = () => {
+      ui.sel = null; ui.undo = []; overlay = null; endTurn(G); autosave();
+      if (G.phase === 'notice') noticeSound(); else sfx.tap();
+      render(); window.scrollTo(0, 0);
+    };
+    if (G.ap > 0) ask(`${G.ap} hamle puanın kaldı. Turu yine de bitirmek istiyor musun?`, go); else go();
+  },
+  ov(v) { if (v === 'help') ui.tab = 0; overlay = { k: v }; ui.code = ''; render(); },
+  close() { overlay = null; render(); },
+  yes() { const fn = overlay && overlay.fn; overlay = null; if (fn) fn(); render(); },
+  save(v) {
+    const n = +v, go = () => { const ok = store.set(SLOT + n, stamp()); toast(ok ? `Kayıt ${n} yazıldı.` : 'Tarayıcı kayda izin vermiyor; kayıt kodu al.'); overlay = { k: 'saves' }; render(); };
+    if (validSave(store.get(SLOT + n))) ask(`Kayıt ${n} üzerine yazılsın mı?`, go); else go();
+  },
+  load(v) { const x = store.get(v === 'auto' ? AUTO : SLOT + v); if (validSave(x)) { loadGame(x); toast('Kayıt yüklendi.'); } },
+  del(v) { const wasInGame = screen === 'game'; ask(`Kayıt ${v} silinsin mi?`, () => { store.del(SLOT + v); if (wasInGame) overlay = { k: 'saves' }; }); },
+  export() {
+    const x = screen === 'game' && G ? stamp() : store.get(AUTO);
+    if (!validSave(x)) return toast('Kaydedilecek oyun yok.');
+    ui.code = enc(x); render();
+    const t = document.getElementById('code'); if (t) { t.focus(); t.select(); }
+  },
+  copy() {
+    const t = document.getElementById('code');
+    if (!t || !t.value) return toast('Önce “Kodu al”a dokun.');
+    t.focus(); t.select();
+    const fail = () => toast('Kopyalanamadı; metni basılı tutup kopyala.');
+    try { navigator.clipboard.writeText(t.value).then(() => toast('Kopyalandı.'), () => { document.execCommand('copy') ? toast('Kopyalandı.') : fail(); }); }
+    catch (e) { document.execCommand('copy') ? toast('Kopyalandı.') : fail(); }
+  },
+  import() {
+    const t = document.getElementById('code');
+    try {
+      const x = dec(t.value);
+      if (!validSave(x)) throw new Error('bad');
+      loadGame(x); toast('Kayıt yüklendi.');
+    } catch (e) { sfx.bad(); toast('Kod okunamadı. Tamamını yapıştırdığından emin ol.'); }
+  }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled) return;
+  const f = H[b.dataset.a];
+  if (f) f.call(H, b.dataset.v);
+});
+if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', () => { if (pref.theme === 'auto') { if (screen === 'new') readNames(); render(); } });
+let lastLayout = layout();
+window.addEventListener('resize', () => {
+  fit();
+  if (layout() !== lastLayout) { lastLayout = layout(); if (screen === 'game') render(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('path[data-a]')) {
+    e.preventDefault();
+    const v = e.target.dataset.v; H.region(v);
+    const el = document.querySelector(`path[data-v="${v}"]`); if (el) el.focus();
+    return;
+  }
+  if (e.key !== 'Escape') return;
+  if (overlay) { overlay = null; render(); } else if (ui.sel) { ui.sel = null; render(); }
+});
+
+/* müzik: ilk dokunuşta başlar, sekme gizlenince durur */
+const syncMusic = () => Music.sync(pref.music, pref.vol);
+/* parçayı açılışta hazırla ki ilk dokunuş takılmasın */
+setTimeout(() => { if (pref.music) Music.prepare(); }, 300);
+document.addEventListener('click', syncMusic);
+document.addEventListener('keydown', syncMusic);
+document.addEventListener('visibilitychange', () => Music.hidden(document.hidden));
+document.addEventListener('input', e => { if (e.target.id === 'vol') { pref.vol = e.target.value / 100; store.set(PREF, pref); syncMusic(); } });
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-seat]');
+  if (s) setTeam(+s.dataset.seat, +s.value);
+});
+
+/* test ve sayfa yenilemesi için */
+window.__sandik = { get G() { return G; }, get screen() { return screen; }, get playing() { return Music.playing; } };
+const hot = window.claude && window.claude.hot;
+function boot(data) { const a = store.get(AUTO); if (data && data.inGame && validSave(a)) loadGame(a); else render(); }
+if (hot && hot.snapshot) hot.snapshot(() => ({ inGame: screen === 'game' }));
+if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+})();
+
+</script>
+</body>
+</html>
